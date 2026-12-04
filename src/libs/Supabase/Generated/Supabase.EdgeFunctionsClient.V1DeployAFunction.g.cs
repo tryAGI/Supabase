@@ -197,8 +197,10 @@ namespace Supabase
                                 }
                             }
 
+                            var __contentMetadata = new global::System.Net.Http.StringContent((request.Metadata!).ToJson(JsonSerializerContext));
+                            __contentMetadata.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                             __httpRequestContent.Add(
-                                content: new global::System.Net.Http.StringContent(request.Metadata.ToJson(JsonSerializerContext)),
+                                content: __contentMetadata,
                                 name: "\"metadata\"");
 
                             __httpRequest.Content = __httpRequestContent;
@@ -855,8 +857,10 @@ namespace Supabase
                                 }
                             }
 
+                            var __contentMetadata = new global::System.Net.Http.StringContent((request.Metadata!).ToJson(JsonSerializerContext));
+                            __contentMetadata.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                             __httpRequestContent.Add(
-                                content: new global::System.Net.Http.StringContent(request.Metadata.ToJson(JsonSerializerContext)),
+                                content: __contentMetadata,
                                 name: "\"metadata\"");
 
                             __httpRequest.Content = __httpRequestContent;
@@ -1463,8 +1467,10 @@ namespace Supabase
                                 }
                             }
 
+                            var __contentMetadata = new global::System.Net.Http.StringContent((request.Metadata!).ToJson(JsonSerializerContext));
+                            __contentMetadata.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                             __httpRequestContent.Add(
-                                content: new global::System.Net.Http.StringContent(request.Metadata.ToJson(JsonSerializerContext)),
+                                content: __contentMetadata,
                                 name: "\"metadata\"");
 
                             __httpRequest.Content = __httpRequestContent;
