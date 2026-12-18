@@ -50,6 +50,9 @@ namespace Supabase
         /// <param name="domains"></param>
         /// <param name="attributeMapping"></param>
         /// <param name="nameIdFormat"></param>
+        /// <param name="dedicatedScope">
+        /// When `true`, the provider's SAML ACS URL and entity ID are scoped to its own provider ID instead of the ones shared by all SAML providers in the project. The same signing key is still used. This cannot be changed once the provider is created.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -61,6 +64,7 @@ namespace Supabase
             global::System.Collections.Generic.IList<string>? domains = default,
             global::Supabase.CreateProviderBodyAttributeMapping? attributeMapping = default,
             global::Supabase.CreateProviderBodyNameIdFormat? nameIdFormat = default,
+            bool? dedicatedScope = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

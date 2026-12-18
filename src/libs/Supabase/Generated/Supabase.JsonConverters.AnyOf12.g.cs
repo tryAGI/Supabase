@@ -3,10 +3,10 @@
 namespace Supabase.JsonConverters
 {
     /// <inheritdoc />
-    public class AnyOfJsonConverter<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> : global::System.Text.Json.Serialization.JsonConverter<global::Supabase.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>>
+    public class AnyOfJsonConverter<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> : global::System.Text.Json.Serialization.JsonConverter<global::Supabase.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>>
     {
         /// <inheritdoc />
-        public override global::Supabase.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> Read(
+        public override global::Supabase.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> Read(
             ref global::System.Text.Json.Utf8JsonReader reader,
             global::System.Type typeToConvert,
             global::System.Text.Json.JsonSerializerOptions options)
@@ -147,6 +147,17 @@ namespace Supabase.JsonConverters
                     }
                 }
             }
+            var __score11 = 0;
+            {
+                var __ti = typeInfoResolver.GetTypeInfo(typeof(T12), options);
+                if (__ti != null && __ti.Kind == global::System.Text.Json.Serialization.Metadata.JsonTypeInfoKind.Object)
+                {
+                    foreach (var __prop in __ti.Properties)
+                    {
+                        if (__jsonProps.Contains(__prop.Name)) __score11++;
+                    }
+                }
+            }
             var __bestScore = 0;
             var __bestIndex = -1;
             if (__score0 > __bestScore) { __bestScore = __score0; __bestIndex = 0; }
@@ -160,6 +171,7 @@ namespace Supabase.JsonConverters
             if (__score8 > __bestScore) { __bestScore = __score8; __bestIndex = 8; }
             if (__score9 > __bestScore) { __bestScore = __score9; __bestIndex = 9; }
             if (__score10 > __bestScore) { __bestScore = __score10; __bestIndex = 10; }
+            if (__score11 > __bestScore) { __bestScore = __score11; __bestIndex = 11; }
 
             T1? value1 = default;
             T2? value2 = default;
@@ -172,6 +184,7 @@ namespace Supabase.JsonConverters
             T9? value9 = default;
             T10? value10 = default;
             T11? value11 = default;
+            T12? value12 = default;
             if (__bestIndex >= 0)
             {
                 if (__bestIndex == 0)
@@ -404,9 +417,30 @@ namespace Supabase.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
+
+                else if (__bestIndex == 11)
+                {
+                    try
+                    {
+
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T12), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T12> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T12).Name}");
+                        value12 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null)
             {
                 try
                 {
@@ -427,7 +461,7 @@ namespace Supabase.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null)
             {
                 try
                 {
@@ -448,7 +482,7 @@ namespace Supabase.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null)
             {
                 try
                 {
@@ -469,7 +503,7 @@ namespace Supabase.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null)
             {
                 try
                 {
@@ -490,7 +524,7 @@ namespace Supabase.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null)
             {
                 try
                 {
@@ -511,7 +545,7 @@ namespace Supabase.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null)
             {
                 try
                 {
@@ -532,7 +566,7 @@ namespace Supabase.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null)
             {
                 try
                 {
@@ -553,7 +587,7 @@ namespace Supabase.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null)
             {
                 try
                 {
@@ -574,7 +608,7 @@ namespace Supabase.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null)
             {
                 try
                 {
@@ -595,7 +629,7 @@ namespace Supabase.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null)
             {
                 try
                 {
@@ -616,7 +650,7 @@ namespace Supabase.JsonConverters
                 }
             }
 
-            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null)
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null)
             {
                 try
                 {
@@ -637,7 +671,28 @@ namespace Supabase.JsonConverters
                 }
             }
 
-            var __value = new global::Supabase.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+            if (value1 == null && value2 == null && value3 == null && value4 == null && value5 == null && value6 == null && value7 == null && value8 == null && value9 == null && value10 == null && value11 == null && value12 == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T12), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T12> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T12).Name}");
+                    value12 = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            var __value = new global::Supabase.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
                 value1,
 
                 value2,
@@ -658,7 +713,9 @@ namespace Supabase.JsonConverters
 
                 value10,
 
-                value11
+                value11,
+
+                value12
                 );
 
             return __value;
@@ -667,7 +724,7 @@ namespace Supabase.JsonConverters
         /// <inheritdoc />
         public override void Write(
             global::System.Text.Json.Utf8JsonWriter writer,
-            global::Supabase.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> value,
+            global::Supabase.AnyOf<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> value,
             global::System.Text.Json.JsonSerializerOptions options)
         {
             options = options ?? throw new global::System.ArgumentNullException(nameof(options));
@@ -738,6 +795,12 @@ namespace Supabase.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T11), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T11?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T11).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickValue11(), typeInfo);
+            }
+            else if (value.IsValue12)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(T12), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<T12?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(T12).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickValue12(), typeInfo);
             }
         }
     }

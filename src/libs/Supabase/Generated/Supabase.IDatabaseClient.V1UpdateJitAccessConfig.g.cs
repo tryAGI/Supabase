@@ -5,9 +5,7 @@ namespace Supabase
     public partial interface IDatabaseClient
     {
         /// <summary>
-        /// Update project's temporary access configuration.<br/>
-        /// This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.<br/>
-        /// This endpoint is currently in its **Beta** stage.
+        /// Update project's temporary access configuration.
         /// </summary>
         /// <param name="ref">
         /// Example: abcdefghijklmnopqrst
@@ -23,9 +21,7 @@ namespace Supabase
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// Update project's temporary access configuration.<br/>
-        /// This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.<br/>
-        /// This endpoint is currently in its **Beta** stage.
+        /// Update project's temporary access configuration.
         /// </summary>
         /// <param name="ref">
         /// Example: abcdefghijklmnopqrst
@@ -41,9 +37,7 @@ namespace Supabase
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// Update project's temporary access configuration.<br/>
-        /// This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.<br/>
-        /// This endpoint is currently in its **Beta** stage.
+        /// Update project's temporary access configuration.
         /// </summary>
         /// <param name="ref">
         /// Example: abcdefghijklmnopqrst

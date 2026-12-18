@@ -6,7 +6,7 @@ namespace Supabase
     {
         /// <summary>
         /// Bulk update functions<br/>
-        /// Bulk update functions. It will create a new function or replace existing. The operation is idempotent. NOTE: You will need to manually bump the version. If you set a version that wasn't deployed, your function can fail with a `NOT_FOUND_FUNCTION_BLOB` error. See the [error codes](https://supabase.com/docs/guides/functions/error-codes#notfoundfunctionblob) for details.
+        /// Bulk update functions. It will create a new function or replace existing. The operation is idempotent. NOTE: You will need to manually bump the version.
         /// </summary>
         /// <param name="ref">
         /// Example: abcdefghijklmnopqrst
@@ -23,7 +23,7 @@ namespace Supabase
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Bulk update functions<br/>
-        /// Bulk update functions. It will create a new function or replace existing. The operation is idempotent. NOTE: You will need to manually bump the version. If you set a version that wasn't deployed, your function can fail with a `NOT_FOUND_FUNCTION_BLOB` error. See the [error codes](https://supabase.com/docs/guides/functions/error-codes#notfoundfunctionblob) for details.
+        /// Bulk update functions. It will create a new function or replace existing. The operation is idempotent. NOTE: You will need to manually bump the version.
         /// </summary>
         /// <param name="ref">
         /// Example: abcdefghijklmnopqrst

@@ -42,9 +42,7 @@ namespace Supabase
             ref string content);
 
         /// <summary>
-        /// Get project's temporary access configuration.<br/>
-        /// This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.<br/>
-        /// This endpoint is currently in its **Beta** stage.
+        /// Get project's temporary access configuration.
         /// </summary>
         /// <param name="ref">
         /// Example: abcdefghijklmnopqrst
@@ -66,9 +64,7 @@ namespace Supabase
             return __response.Body;
         }
         /// <summary>
-        /// Get project's temporary access configuration.<br/>
-        /// This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.<br/>
-        /// This endpoint is currently in its **Beta** stage.
+        /// Get project's temporary access configuration.
         /// </summary>
         /// <param name="ref">
         /// Example: abcdefghijklmnopqrst

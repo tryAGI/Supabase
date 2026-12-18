@@ -32,6 +32,9 @@ namespace Supabase
         /// <param name="importMapPath">
         /// Example: import_map.json
         /// </param>
+        /// <param name="sourceSha256">
+        /// Example: 44c691990518d25498f0fd80cf6631ecf2b58eb9c5eb2a087dd1688f2904dac7
+        /// </param>
         /// <param name="ezbrSha256">
         /// Example: 44c691990518d25498f0fd80cf6631ecf2b58eb9c5eb2a087dd1688f2904dac7
         /// </param>
@@ -50,6 +53,7 @@ namespace Supabase
             string? importMap = default,
             string? entrypointPath = default,
             string? importMapPath = default,
+            string? sourceSha256 = default,
             string? ezbrSha256 = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -80,6 +84,9 @@ namespace Supabase
         /// </param>
         /// <param name="importMapPath">
         /// Example: import_map.json
+        /// </param>
+        /// <param name="sourceSha256">
+        /// Example: 44c691990518d25498f0fd80cf6631ecf2b58eb9c5eb2a087dd1688f2904dac7
         /// </param>
         /// <param name="ezbrSha256">
         /// Example: 44c691990518d25498f0fd80cf6631ecf2b58eb9c5eb2a087dd1688f2904dac7
@@ -99,6 +106,7 @@ namespace Supabase
             string? importMap = default,
             string? entrypointPath = default,
             string? importMapPath = default,
+            string? sourceSha256 = default,
             string? ezbrSha256 = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -130,6 +138,9 @@ namespace Supabase
         /// <param name="importMapPath">
         /// Example: import_map.json
         /// </param>
+        /// <param name="sourceSha256">
+        /// Example: 44c691990518d25498f0fd80cf6631ecf2b58eb9c5eb2a087dd1688f2904dac7
+        /// </param>
         /// <param name="ezbrSha256">
         /// Example: 44c691990518d25498f0fd80cf6631ecf2b58eb9c5eb2a087dd1688f2904dac7
         /// </param>
@@ -148,6 +159,7 @@ namespace Supabase
             string? importMap = default,
             string? entrypointPath = default,
             string? importMapPath = default,
+            string? sourceSha256 = default,
             string? ezbrSha256 = default,
             string? requestName = default,
             string? body = default,

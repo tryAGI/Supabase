@@ -11,7 +11,7 @@ namespace Supabase
         /// <summary>
         ///
         /// </summary>
-        X86Architecture,
+        TableUsingAclitemType,
     }
 
     /// <summary>
@@ -26,7 +26,7 @@ namespace Supabase
         {
             return value switch
             {
-                ProjectUpgradeEligibilityResponseOutputValidationErrorVariant10Type.X86Architecture => "x86_architecture",
+                ProjectUpgradeEligibilityResponseOutputValidationErrorVariant10Type.TableUsingAclitemType => "table_using_aclitem_type",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -37,7 +37,7 @@ namespace Supabase
         {
             return value switch
             {
-                "x86_architecture" => ProjectUpgradeEligibilityResponseOutputValidationErrorVariant10Type.X86Architecture,
+                "table_using_aclitem_type" => ProjectUpgradeEligibilityResponseOutputValidationErrorVariant10Type.TableUsingAclitemType,
                 _ => null,
             };
         }

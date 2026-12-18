@@ -67,6 +67,10 @@ namespace Supabase
         /// <summary>
         ///
         /// </summary>
+        Rightsizing,
+        /// <summary>
+        ///
+        /// </summary>
         Unknown,
         /// <summary>
         ///
@@ -100,6 +104,7 @@ namespace Supabase
                 V1ProjectWithDatabaseResponseOutputStatus.Restarting => "RESTARTING",
                 V1ProjectWithDatabaseResponseOutputStatus.RestoreFailed => "RESTORE_FAILED",
                 V1ProjectWithDatabaseResponseOutputStatus.Restoring => "RESTORING",
+                V1ProjectWithDatabaseResponseOutputStatus.Rightsizing => "RIGHTSIZING",
                 V1ProjectWithDatabaseResponseOutputStatus.Unknown => "UNKNOWN",
                 V1ProjectWithDatabaseResponseOutputStatus.Upgrading => "UPGRADING",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -126,6 +131,7 @@ namespace Supabase
                 "RESTARTING" => V1ProjectWithDatabaseResponseOutputStatus.Restarting,
                 "RESTORE_FAILED" => V1ProjectWithDatabaseResponseOutputStatus.RestoreFailed,
                 "RESTORING" => V1ProjectWithDatabaseResponseOutputStatus.Restoring,
+                "RIGHTSIZING" => V1ProjectWithDatabaseResponseOutputStatus.Rightsizing,
                 "UNKNOWN" => V1ProjectWithDatabaseResponseOutputStatus.Unknown,
                 "UPGRADING" => V1ProjectWithDatabaseResponseOutputStatus.Upgrading,
                 _ => null,

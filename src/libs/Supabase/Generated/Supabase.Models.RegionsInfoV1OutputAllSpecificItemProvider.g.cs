@@ -20,6 +20,10 @@ namespace Supabase
         ///
         /// </summary>
         AwsNimbus,
+        /// <summary>
+        ///
+        /// </summary>
+        AwsSpark,
     }
 
     /// <summary>
@@ -37,6 +41,7 @@ namespace Supabase
                 RegionsInfoV1OutputAllSpecificItemProvider.Aws => "AWS",
                 RegionsInfoV1OutputAllSpecificItemProvider.AwsK8s => "AWS_K8S",
                 RegionsInfoV1OutputAllSpecificItemProvider.AwsNimbus => "AWS_NIMBUS",
+                RegionsInfoV1OutputAllSpecificItemProvider.AwsSpark => "AWS_SPARK",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -50,6 +55,7 @@ namespace Supabase
                 "AWS" => RegionsInfoV1OutputAllSpecificItemProvider.Aws,
                 "AWS_K8S" => RegionsInfoV1OutputAllSpecificItemProvider.AwsK8s,
                 "AWS_NIMBUS" => RegionsInfoV1OutputAllSpecificItemProvider.AwsNimbus,
+                "AWS_SPARK" => RegionsInfoV1OutputAllSpecificItemProvider.AwsSpark,
                 _ => null,
             };
         }

@@ -38,7 +38,7 @@ namespace Supabase
         public required global::Supabase.BulkUpdateFunctionBodyItemStatus Status { get; set; }
 
         /// <summary>
-        /// The version to set for the function. It must match a version that has been deployed.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("version")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -93,9 +93,7 @@ namespace Supabase
         /// <param name="slug"></param>
         /// <param name="name"></param>
         /// <param name="status"></param>
-        /// <param name="version">
-        /// The version to set for the function. It must match a version that has been deployed.
-        /// </param>
+        /// <param name="version"></param>
         /// <param name="createdAt"></param>
         /// <param name="verifyJwt"></param>
         /// <param name="importMap"></param>

@@ -23,7 +23,7 @@ namespace Supabase
         public required string Feature { get; set; }
 
         /// <summary>
-        /// Billing page URL for the organization, present when the org is resolvable
+        /// Dashboard URL where the feature can be unlocked: the organization billing page, or the project add-ons page when a per-project add-on is missing. Present when the organization or project is resolvable
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("upgrade_url")]
         public string? UpgradeUrl { get; set; }
@@ -44,7 +44,7 @@ namespace Supabase
         /// Machine-readable marker for plan-gated denials
         /// </param>
         /// <param name="upgradeUrl">
-        /// Billing page URL for the organization, present when the org is resolvable
+        /// Dashboard URL where the feature can be unlocked: the organization billing page, or the project add-ons page when a per-project add-on is missing. Present when the organization or project is resolvable
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

@@ -35,6 +35,7 @@ namespace Supabase
             ref string? importMap,
             ref string? entrypointPath,
             ref string? importMapPath,
+            ref string? sourceSha256,
             ref string? ezbrSha256,
             byte[] request);
         partial void PrepareV1UpdateAFunctionRequest(
@@ -48,6 +49,7 @@ namespace Supabase
             string? importMap,
             string? entrypointPath,
             string? importMapPath,
+            string? sourceSha256,
             string? ezbrSha256,
             byte[] request);
         partial void ProcessV1UpdateAFunctionResponse(
@@ -87,6 +89,9 @@ namespace Supabase
         /// <param name="importMapPath">
         /// Example: import_map.json
         /// </param>
+        /// <param name="sourceSha256">
+        /// Example: 44c691990518d25498f0fd80cf6631ecf2b58eb9c5eb2a087dd1688f2904dac7
+        /// </param>
         /// <param name="ezbrSha256">
         /// Example: 44c691990518d25498f0fd80cf6631ecf2b58eb9c5eb2a087dd1688f2904dac7
         /// </param>
@@ -105,6 +110,7 @@ namespace Supabase
             string? importMap = default,
             string? entrypointPath = default,
             string? importMapPath = default,
+            string? sourceSha256 = default,
             string? ezbrSha256 = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -120,6 +126,7 @@ namespace Supabase
                 importMap: importMap,
                 entrypointPath: entrypointPath,
                 importMapPath: importMapPath,
+                sourceSha256: sourceSha256,
                 ezbrSha256: ezbrSha256,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
@@ -155,6 +162,9 @@ namespace Supabase
         /// <param name="importMapPath">
         /// Example: import_map.json
         /// </param>
+        /// <param name="sourceSha256">
+        /// Example: 44c691990518d25498f0fd80cf6631ecf2b58eb9c5eb2a087dd1688f2904dac7
+        /// </param>
         /// <param name="ezbrSha256">
         /// Example: 44c691990518d25498f0fd80cf6631ecf2b58eb9c5eb2a087dd1688f2904dac7
         /// </param>
@@ -173,6 +183,7 @@ namespace Supabase
             string? importMap = default,
             string? entrypointPath = default,
             string? importMapPath = default,
+            string? sourceSha256 = default,
             string? ezbrSha256 = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -191,6 +202,7 @@ namespace Supabase
                 importMap: ref importMap,
                 entrypointPath: ref entrypointPath,
                 importMapPath: ref importMapPath,
+                sourceSha256: ref sourceSha256,
                 ezbrSha256: ref ezbrSha256,
                 request: request);
 
@@ -227,6 +239,7 @@ namespace Supabase
                                 .AddOptionalParameter("import_map", importMap)
                                 .AddOptionalParameter("entrypoint_path", entrypointPath)
                                 .AddOptionalParameter("import_map_path", importMapPath)
+                                .AddOptionalParameter("source_sha256", sourceSha256)
                                 .AddOptionalParameter("ezbr_sha256", ezbrSha256)
                                 ;
                             var __path = __pathBuilder.ToString();
@@ -281,6 +294,7 @@ namespace Supabase
                     importMap: importMap,
                     entrypointPath: entrypointPath,
                     importMapPath: importMapPath,
+                    sourceSha256: sourceSha256,
                     ezbrSha256: ezbrSha256,
                     request: request);
 

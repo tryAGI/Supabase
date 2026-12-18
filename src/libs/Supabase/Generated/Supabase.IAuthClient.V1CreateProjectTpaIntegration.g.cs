@@ -1,5 +1,7 @@
 #nullable enable
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 namespace Supabase
 {
     public partial interface IAuthClient
@@ -44,7 +46,6 @@ namespace Supabase
         /// </param>
         /// <param name="oidcIssuerUrl"></param>
         /// <param name="jwksUrl"></param>
-        /// <param name="customJwks"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -52,7 +53,6 @@ namespace Supabase
             string @ref,
             string? oidcIssuerUrl = default,
             string? jwksUrl = default,
-            object? customJwks = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

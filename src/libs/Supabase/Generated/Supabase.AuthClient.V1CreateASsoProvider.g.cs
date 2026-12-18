@@ -380,6 +380,43 @@ namespace Supabase
                                         h => h.Key,
                                         h => h.Value));
                             }
+                            // This feature requires the Pro, Team, or Enterprise organization plan.
+                            if ((int)__response.StatusCode == 402)
+                            {
+                                string? __content_402 = null;
+                                global::System.Exception? __exception_402 = null;
+                                global::Supabase.PlanGateErrorBody? __value_402 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_402 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_402 = __content_402 is not { Length: > 0 } ? null : global::Supabase.PlanGateErrorBody.FromJson(__content_402, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_402 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_402 = __content_402 is not { Length: > 0 } ? null : global::Supabase.PlanGateErrorBody.FromJson(__content_402, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_402 = __ex;
+                                }
+
+
+                                throw global::Supabase.ApiException<global::Supabase.PlanGateErrorBody>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_402 is { Length: > 0 } ? __content_402 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_402,
+                                    responseBody: __content_402,
+                                    responseObject: __value_402,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             //
                             if ((int)__response.StatusCode == 403)
                             {
@@ -586,6 +623,9 @@ namespace Supabase
         /// <param name="domains"></param>
         /// <param name="attributeMapping"></param>
         /// <param name="nameIdFormat"></param>
+        /// <param name="dedicatedScope">
+        /// When `true`, the provider's SAML ACS URL and entity ID are scoped to its own provider ID instead of the ones shared by all SAML providers in the project. The same signing key is still used. This cannot be changed once the provider is created.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -597,6 +637,7 @@ namespace Supabase
             global::System.Collections.Generic.IList<string>? domains = default,
             global::Supabase.CreateProviderBodyAttributeMapping? attributeMapping = default,
             global::Supabase.CreateProviderBodyNameIdFormat? nameIdFormat = default,
+            bool? dedicatedScope = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -608,6 +649,7 @@ namespace Supabase
                 Domains = domains,
                 AttributeMapping = attributeMapping,
                 NameIdFormat = nameIdFormat,
+                DedicatedScope = dedicatedScope,
             };
 
             return await V1CreateASsoProviderAsync(

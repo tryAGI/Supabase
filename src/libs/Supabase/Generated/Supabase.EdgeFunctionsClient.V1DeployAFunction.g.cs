@@ -30,6 +30,7 @@ namespace Supabase
             ref string @ref,
             ref string? slug,
             ref string? bundleOnly,
+            ref string? forceBundle,
             global::Supabase.FunctionDeployBody request);
         partial void PrepareV1DeployAFunctionRequest(
             global::System.Net.Http.HttpClient httpClient,
@@ -37,6 +38,7 @@ namespace Supabase
             string @ref,
             string? slug,
             string? bundleOnly,
+            string? forceBundle,
             global::Supabase.FunctionDeployBody request);
         partial void ProcessV1DeployAFunctionResponse(
             global::System.Net.Http.HttpClient httpClient,
@@ -60,6 +62,9 @@ namespace Supabase
         /// <param name="bundleOnly">
         /// Example: false
         /// </param>
+        /// <param name="forceBundle">
+        /// Example: false
+        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -70,6 +75,7 @@ namespace Supabase
             global::Supabase.FunctionDeployBody request,
             string? slug = default,
             string? bundleOnly = default,
+            string? forceBundle = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -79,6 +85,7 @@ namespace Supabase
                 request: request,
                 slug: slug,
                 bundleOnly: bundleOnly,
+                forceBundle: forceBundle,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -98,6 +105,9 @@ namespace Supabase
         /// <param name="bundleOnly">
         /// Example: false
         /// </param>
+        /// <param name="forceBundle">
+        /// Example: false
+        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -108,6 +118,7 @@ namespace Supabase
             global::Supabase.FunctionDeployBody request,
             string? slug = default,
             string? bundleOnly = default,
+            string? forceBundle = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -120,6 +131,7 @@ namespace Supabase
                 @ref: ref @ref,
                 slug: ref slug,
                 bundleOnly: ref bundleOnly,
+                forceBundle: ref forceBundle,
                 request: request);
 
 
@@ -151,6 +163,7 @@ namespace Supabase
                             __pathBuilder
                                 .AddOptionalParameter("slug", slug)
                                 .AddOptionalParameter("bundleOnly", bundleOnly)
+                                .AddOptionalParameter("forceBundle", forceBundle)
                                 ;
                             var __path = __pathBuilder.ToString();
                 __path = global::Supabase.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -219,6 +232,7 @@ namespace Supabase
                     @ref: @ref,
                     slug: slug,
                     bundleOnly: bundleOnly,
+                    forceBundle: forceBundle,
                     request: request);
 
                 return __httpRequest;
@@ -672,6 +686,9 @@ namespace Supabase
         /// <param name="bundleOnly">
         /// Example: false
         /// </param>
+        /// <param name="forceBundle">
+        /// Example: false
+        /// </param>
         /// <param name="file"></param>
         /// <param name="metadata"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -683,6 +700,7 @@ namespace Supabase
             global::Supabase.FunctionDeployBodyMetadata metadata,
             string? slug = default,
             string? bundleOnly = default,
+            string? forceBundle = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -696,6 +714,7 @@ namespace Supabase
                 @ref: @ref,
                 slug: slug,
                 bundleOnly: bundleOnly,
+                forceBundle: forceBundle,
                 request: __request,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken).ConfigureAwait(false);
@@ -714,6 +733,9 @@ namespace Supabase
         /// <param name="bundleOnly">
         /// Example: false
         /// </param>
+        /// <param name="forceBundle">
+        /// Example: false
+        /// </param>
         /// <param name="file">
         /// The streams to send as multipart 'file' file parts.
         /// </param>
@@ -730,6 +752,7 @@ namespace Supabase
             global::Supabase.FunctionDeployBodyMetadata metadata,
             string? slug = default,
             string? bundleOnly = default,
+            string? forceBundle = default,
             global::System.Collections.Generic.IReadOnlyList<string>? fileFileNames = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -748,6 +771,7 @@ namespace Supabase
                 @ref: ref @ref,
                 slug: ref slug,
                 bundleOnly: ref bundleOnly,
+                forceBundle: ref forceBundle,
                 request: request);
 
 
@@ -779,6 +803,7 @@ namespace Supabase
                             __pathBuilder
                                 .AddOptionalParameter("slug", slug)
                                 .AddOptionalParameter("bundleOnly", bundleOnly)
+                                .AddOptionalParameter("forceBundle", forceBundle)
                                 ;
                             var __path = __pathBuilder.ToString();
                 __path = global::Supabase.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -879,6 +904,7 @@ namespace Supabase
                     @ref: @ref,
                     slug: slug,
                     bundleOnly: bundleOnly,
+                    forceBundle: forceBundle,
                     request: request);
 
                 return __httpRequest;
@@ -1324,6 +1350,9 @@ namespace Supabase
         /// <param name="bundleOnly">
         /// Example: false
         /// </param>
+        /// <param name="forceBundle">
+        /// Example: false
+        /// </param>
         /// <param name="file">
         /// The streams to send as multipart 'file' file parts.
         /// </param>
@@ -1340,6 +1369,7 @@ namespace Supabase
             global::Supabase.FunctionDeployBodyMetadata metadata,
             string? slug = default,
             string? bundleOnly = default,
+            string? forceBundle = default,
             global::System.Collections.Generic.IReadOnlyList<string>? fileFileNames = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -1358,6 +1388,7 @@ namespace Supabase
                 @ref: ref @ref,
                 slug: ref slug,
                 bundleOnly: ref bundleOnly,
+                forceBundle: ref forceBundle,
                 request: request);
 
 
@@ -1389,6 +1420,7 @@ namespace Supabase
                             __pathBuilder
                                 .AddOptionalParameter("slug", slug)
                                 .AddOptionalParameter("bundleOnly", bundleOnly)
+                                .AddOptionalParameter("forceBundle", forceBundle)
                                 ;
                             var __path = __pathBuilder.ToString();
                 __path = global::Supabase.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -1489,6 +1521,7 @@ namespace Supabase
                     @ref: @ref,
                     slug: slug,
                     bundleOnly: bundleOnly,
+                    forceBundle: forceBundle,
                     request: request);
 
                 return __httpRequest;

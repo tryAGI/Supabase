@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Supabase
@@ -21,9 +23,10 @@ namespace Supabase
         public string? JwksUrl { get; set; }
 
         /// <summary>
-        ///
+        /// Deprecated: has no effect. Signing keys are only resolved from `jwks_url` or `oidc_issuer_url`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("custom_jwks")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public object? CustomJwks { get; set; }
 
         /// <summary>
@@ -37,18 +40,15 @@ namespace Supabase
         /// </summary>
         /// <param name="oidcIssuerUrl"></param>
         /// <param name="jwksUrl"></param>
-        /// <param name="customJwks"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public CreateThirdPartyAuthBody(
             string? oidcIssuerUrl,
-            string? jwksUrl,
-            object? customJwks)
+            string? jwksUrl)
         {
             this.OidcIssuerUrl = oidcIssuerUrl;
             this.JwksUrl = jwksUrl;
-            this.CustomJwks = customJwks;
         }
 
         /// <summary>

@@ -104,6 +104,48 @@ namespace Supabase
         public bool? HighAvailability { get; set; }
 
         /// <summary>
+        /// Initial SQL to run on the database. Limited to 1024 characters (1 KiB). For complex database changes, please use migrations https://supabase.com/docs/guides/deployment/database-migrations
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("db_sql")]
+        public string? DbSql { get; set; }
+
+        /// <summary>
+        /// URL of the authentication site.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("auth_site_url")]
+        public string? AuthSiteUrl { get; set; }
+
+        /// <summary>
+        /// Schemas exposed by the data API.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("data_api_exposed_schemas")]
+        public global::System.Collections.Generic.IList<string>? DataApiExposedSchemas { get; set; }
+
+        /// <summary>
+        /// Whether to use the API schema for the data API.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("data_api_use_api_schema")]
+        public bool? DataApiUseApiSchema { get; set; }
+
+        /// <summary>
+        /// Force revoke default privileges for the data API. This flag will be ignored if the organization enforces `true` by default, and cannot be overridden.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("data_api_revoke_default_privileges")]
+        public bool? DataApiRevokeDefaultPrivileges { get; set; }
+
+        /// <summary>
+        /// GitHub installation ID for linkage. Must first grant access to the repository on the Dashboard.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("github_installation_id")]
+        public long? GithubInstallationId { get; set; }
+
+        /// <summary>
+        /// GitHub repository ID for linkage. Must first grant access to the repository on the Dashboard.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("github_repository_id")]
+        public long? GithubRepositoryId { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -134,6 +176,27 @@ namespace Supabase
         /// <param name="highAvailability">
         /// [Experimental] Whether to enable high availability for the project.
         /// </param>
+        /// <param name="dbSql">
+        /// Initial SQL to run on the database. Limited to 1024 characters (1 KiB). For complex database changes, please use migrations https://supabase.com/docs/guides/deployment/database-migrations
+        /// </param>
+        /// <param name="authSiteUrl">
+        /// URL of the authentication site.
+        /// </param>
+        /// <param name="dataApiExposedSchemas">
+        /// Schemas exposed by the data API.
+        /// </param>
+        /// <param name="dataApiUseApiSchema">
+        /// Whether to use the API schema for the data API.
+        /// </param>
+        /// <param name="dataApiRevokeDefaultPrivileges">
+        /// Force revoke default privileges for the data API. This flag will be ignored if the organization enforces `true` by default, and cannot be overridden.
+        /// </param>
+        /// <param name="githubInstallationId">
+        /// GitHub installation ID for linkage. Must first grant access to the repository on the Dashboard.
+        /// </param>
+        /// <param name="githubRepositoryId">
+        /// GitHub repository ID for linkage. Must first grant access to the repository on the Dashboard.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -144,7 +207,14 @@ namespace Supabase
             global::Supabase.OneOf<global::Supabase.V1CreateProjectBodyRegionSelectionVariant1, global::Supabase.V1CreateProjectBodyRegionSelectionVariant2>? regionSelection,
             global::Supabase.V1CreateProjectBodyDesiredInstanceSize? desiredInstanceSize,
             string? templateUrl,
-            bool? highAvailability)
+            bool? highAvailability,
+            string? dbSql,
+            string? authSiteUrl,
+            global::System.Collections.Generic.IList<string>? dataApiExposedSchemas,
+            bool? dataApiUseApiSchema,
+            bool? dataApiRevokeDefaultPrivileges,
+            long? githubInstallationId,
+            long? githubRepositoryId)
         {
             this.DbPass = dbPass ?? throw new global::System.ArgumentNullException(nameof(dbPass));
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
@@ -153,6 +223,13 @@ namespace Supabase
             this.DesiredInstanceSize = desiredInstanceSize;
             this.TemplateUrl = templateUrl;
             this.HighAvailability = highAvailability;
+            this.DbSql = dbSql;
+            this.AuthSiteUrl = authSiteUrl;
+            this.DataApiExposedSchemas = dataApiExposedSchemas;
+            this.DataApiUseApiSchema = dataApiUseApiSchema;
+            this.DataApiRevokeDefaultPrivileges = dataApiRevokeDefaultPrivileges;
+            this.GithubInstallationId = githubInstallationId;
+            this.GithubRepositoryId = githubRepositoryId;
         }
 
         /// <summary>
