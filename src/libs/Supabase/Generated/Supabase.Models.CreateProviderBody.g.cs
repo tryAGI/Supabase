@@ -47,6 +47,12 @@ namespace Supabase
         public global::Supabase.CreateProviderBodyNameIdFormat? NameIdFormat { get; set; }
 
         /// <summary>
+        /// When `true`, the provider's SAML ACS URL and entity ID are scoped to its own provider ID instead of the ones shared by all SAML providers in the project. The same signing key is still used. This cannot be changed once the provider is created.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("dedicated_scope")]
+        public bool? DedicatedScope { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -63,6 +69,9 @@ namespace Supabase
         /// <param name="domains"></param>
         /// <param name="attributeMapping"></param>
         /// <param name="nameIdFormat"></param>
+        /// <param name="dedicatedScope">
+        /// When `true`, the provider's SAML ACS URL and entity ID are scoped to its own provider ID instead of the ones shared by all SAML providers in the project. The same signing key is still used. This cannot be changed once the provider is created.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -72,7 +81,8 @@ namespace Supabase
             string? metadataUrl,
             global::System.Collections.Generic.IList<string>? domains,
             global::Supabase.CreateProviderBodyAttributeMapping? attributeMapping,
-            global::Supabase.CreateProviderBodyNameIdFormat? nameIdFormat)
+            global::Supabase.CreateProviderBodyNameIdFormat? nameIdFormat,
+            bool? dedicatedScope)
         {
             this.Type = type;
             this.MetadataXml = metadataXml;
@@ -80,6 +90,7 @@ namespace Supabase
             this.Domains = domains;
             this.AttributeMapping = attributeMapping;
             this.NameIdFormat = nameIdFormat;
+            this.DedicatedScope = dedicatedScope;
         }
 
         /// <summary>

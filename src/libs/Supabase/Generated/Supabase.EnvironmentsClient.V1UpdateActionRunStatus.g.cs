@@ -604,6 +604,9 @@ namespace Supabase
         /// <param name="migrate"></param>
         /// <param name="seed"></param>
         /// <param name="deploy"></param>
+        /// <param name="apiErrors">
+        /// Management API errors of the run so far. For each step whose status is in the request, these replace its stored errors, or clear them if none are listed. Errors of a step without a status in the request are ignored.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -617,6 +620,7 @@ namespace Supabase
             global::Supabase.UpdateRunStatusBodyMigrate? migrate = default,
             global::Supabase.UpdateRunStatusBodySeed? seed = default,
             global::Supabase.UpdateRunStatusBodyDeploy? deploy = default,
+            global::System.Collections.Generic.IList<global::Supabase.ActionRunApiError>? apiErrors = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -629,6 +633,7 @@ namespace Supabase
                 Migrate = migrate,
                 Seed = seed,
                 Deploy = deploy,
+                ApiErrors = apiErrors,
             };
 
             return await V1UpdateActionRunStatusAsync(

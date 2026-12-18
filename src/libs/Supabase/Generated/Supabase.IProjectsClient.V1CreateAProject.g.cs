@@ -55,6 +55,27 @@ namespace Supabase
         /// <param name="highAvailability">
         /// [Experimental] Whether to enable high availability for the project.
         /// </param>
+        /// <param name="dbSql">
+        /// Initial SQL to run on the database. Limited to 1024 characters (1 KiB). For complex database changes, please use migrations https://supabase.com/docs/guides/deployment/database-migrations
+        /// </param>
+        /// <param name="authSiteUrl">
+        /// URL of the authentication site.
+        /// </param>
+        /// <param name="dataApiExposedSchemas">
+        /// Schemas exposed by the data API.
+        /// </param>
+        /// <param name="dataApiUseApiSchema">
+        /// Whether to use the API schema for the data API.
+        /// </param>
+        /// <param name="dataApiRevokeDefaultPrivileges">
+        /// Force revoke default privileges for the data API. This flag will be ignored if the organization enforces `true` by default, and cannot be overridden.
+        /// </param>
+        /// <param name="githubInstallationId">
+        /// GitHub installation ID for linkage. Must first grant access to the repository on the Dashboard.
+        /// </param>
+        /// <param name="githubRepositoryId">
+        /// GitHub repository ID for linkage. Must first grant access to the repository on the Dashboard.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -66,6 +87,13 @@ namespace Supabase
             global::Supabase.V1CreateProjectBodyDesiredInstanceSize? desiredInstanceSize = default,
             string? templateUrl = default,
             bool? highAvailability = default,
+            string? dbSql = default,
+            string? authSiteUrl = default,
+            global::System.Collections.Generic.IList<string>? dataApiExposedSchemas = default,
+            bool? dataApiUseApiSchema = default,
+            bool? dataApiRevokeDefaultPrivileges = default,
+            long? githubInstallationId = default,
+            long? githubRepositoryId = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

@@ -38,6 +38,7 @@ namespace Supabase
             ref string? organizationSlug,
             ref string? projectRef,
             ref string? targetFlow,
+            ref string? idpHint,
             ref string? resource);
         partial void PrepareV1AuthorizeUserRequest(
             global::System.Net.Http.HttpClient httpClient,
@@ -53,6 +54,7 @@ namespace Supabase
             string? organizationSlug,
             string? projectRef,
             string? targetFlow,
+            string? idpHint,
             string? resource);
         partial void ProcessV1AuthorizeUserResponse(
             global::System.Net.Http.HttpClient httpClient,
@@ -94,6 +96,7 @@ namespace Supabase
         /// Example: abcdefghijklmnopqrst
         /// </param>
         /// <param name="targetFlow"></param>
+        /// <param name="idpHint"></param>
         /// <param name="resource">
         /// Example: https://mcp.supabase.com/projects
         /// </param>
@@ -112,6 +115,7 @@ namespace Supabase
             string? organizationSlug = default,
             string? projectRef = default,
             string? targetFlow = default,
+            string? idpHint = default,
             string? resource = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -128,6 +132,7 @@ namespace Supabase
                 organizationSlug: organizationSlug,
                 projectRef: projectRef,
                 targetFlow: targetFlow,
+                idpHint: idpHint,
                 resource: resource,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
@@ -169,6 +174,7 @@ namespace Supabase
         /// Example: abcdefghijklmnopqrst
         /// </param>
         /// <param name="targetFlow"></param>
+        /// <param name="idpHint"></param>
         /// <param name="resource">
         /// Example: https://mcp.supabase.com/projects
         /// </param>
@@ -187,6 +193,7 @@ namespace Supabase
             string? organizationSlug = default,
             string? projectRef = default,
             string? targetFlow = default,
+            string? idpHint = default,
             string? resource = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -206,6 +213,7 @@ namespace Supabase
                 organizationSlug: ref organizationSlug,
                 projectRef: ref projectRef,
                 targetFlow: ref targetFlow,
+                idpHint: ref idpHint,
                 resource: ref resource);
 
 
@@ -246,6 +254,7 @@ namespace Supabase
                                 .AddOptionalParameter("organization_slug", organizationSlug)
                                 .AddOptionalParameter("project_ref", projectRef)
                                 .AddOptionalParameter("target_flow", targetFlow)
+                                .AddOptionalParameter("idp_hint", idpHint)
                                 .AddOptionalParameter("resource", resource)
                                 ;
                             var __path = __pathBuilder.ToString();
@@ -299,6 +308,7 @@ namespace Supabase
                     organizationSlug: organizationSlug,
                     projectRef: projectRef,
                     targetFlow: targetFlow,
+                    idpHint: idpHint,
                     resource: resource);
 
                 return __httpRequest;

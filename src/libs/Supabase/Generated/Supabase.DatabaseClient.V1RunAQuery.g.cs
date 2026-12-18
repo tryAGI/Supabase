@@ -564,6 +564,11 @@ namespace Supabase
         /// <param name="query"></param>
         /// <param name="parameters"></param>
         /// <param name="readOnly"></param>
+        /// <param name="disableStatementTimeout">
+        /// Disable statement timeout for the query. Role-based or global timeout <br/>
+        ///         still apply https://supabase.com/docs/guides/database/postgres/timeouts<br/>
+        /// Default Value: true
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -572,6 +577,7 @@ namespace Supabase
             string query,
             global::System.Collections.Generic.IList<object>? parameters = default,
             bool? readOnly = default,
+            bool? disableStatementTimeout = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -580,6 +586,7 @@ namespace Supabase
                 Query = query,
                 Parameters = parameters,
                 ReadOnly = readOnly,
+                DisableStatementTimeout = disableStatementTimeout,
             };
 
             await V1RunAQueryAsync(

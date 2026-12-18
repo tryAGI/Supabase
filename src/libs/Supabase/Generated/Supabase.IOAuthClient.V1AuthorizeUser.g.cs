@@ -40,6 +40,7 @@ namespace Supabase
         /// Example: abcdefghijklmnopqrst
         /// </param>
         /// <param name="targetFlow"></param>
+        /// <param name="idpHint"></param>
         /// <param name="resource">
         /// Example: https://mcp.supabase.com/projects
         /// </param>
@@ -58,6 +59,7 @@ namespace Supabase
             string? organizationSlug = default,
             string? projectRef = default,
             string? targetFlow = default,
+            string? idpHint = default,
             string? resource = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -97,6 +99,7 @@ namespace Supabase
         /// Example: abcdefghijklmnopqrst
         /// </param>
         /// <param name="targetFlow"></param>
+        /// <param name="idpHint"></param>
         /// <param name="resource">
         /// Example: https://mcp.supabase.com/projects
         /// </param>
@@ -115,6 +118,7 @@ namespace Supabase
             string? organizationSlug = default,
             string? projectRef = default,
             string? targetFlow = default,
+            string? idpHint = default,
             string? resource = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);

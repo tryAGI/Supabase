@@ -34,6 +34,7 @@ namespace Supabase
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.AnalyticsResponseOutputError))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Supabase.AnalyticsResponseOutputErrorError>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.AnalyticsResponseOutputErrorError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1PostProjectLogsBody))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1GetUsageApiCountResponseOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Supabase.V1GetUsageApiCountResponseOutputResultItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1GetUsageApiCountResponseOutputResultItem))]

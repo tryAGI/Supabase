@@ -62,6 +62,8 @@ namespace Supabase
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.ActionRunResponseOutputRunStep))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.ActionRunResponseOutputRunStepName), TypeInfoPropertyName = "ActionRunResponseOutputRunStepName2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.ActionRunResponseOutputRunStepStatus), TypeInfoPropertyName = "ActionRunResponseOutputRunStepStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.ActionRunApiError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.ActionRunApiErrorStep), TypeInfoPropertyName = "ActionRunApiErrorStep2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.UpdateRunStatusBody))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.UpdateRunStatusBodyClone), TypeInfoPropertyName = "UpdateRunStatusBodyClone2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.UpdateRunStatusBodyPull), TypeInfoPropertyName = "UpdateRunStatusBodyPull2")]
@@ -70,6 +72,7 @@ namespace Supabase
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.UpdateRunStatusBodyMigrate), TypeInfoPropertyName = "UpdateRunStatusBodyMigrate2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.UpdateRunStatusBodySeed), TypeInfoPropertyName = "UpdateRunStatusBodySeed2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.UpdateRunStatusBodyDeploy), TypeInfoPropertyName = "UpdateRunStatusBodyDeploy2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Supabase.ActionRunApiError>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.UpdateRunStatusResponseOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.UpdateRunStatusResponseOutputMessage), TypeInfoPropertyName = "UpdateRunStatusResponseOutputMessage2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.CreateBranchBody))]
@@ -102,6 +105,7 @@ namespace Supabase
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.ListActionRunResponseOutputItemRunStepStatus?), TypeInfoPropertyName = "NullableListActionRunResponseOutputItemRunStepStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.ActionRunResponseOutputRunStepName?), TypeInfoPropertyName = "NullableActionRunResponseOutputRunStepName2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.ActionRunResponseOutputRunStepStatus?), TypeInfoPropertyName = "NullableActionRunResponseOutputRunStepStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.ActionRunApiErrorStep?), TypeInfoPropertyName = "NullableActionRunApiErrorStep2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.UpdateRunStatusBodyClone?), TypeInfoPropertyName = "NullableUpdateRunStatusBodyClone2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.UpdateRunStatusBodyPull?), TypeInfoPropertyName = "NullableUpdateRunStatusBodyPull2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.UpdateRunStatusBodyHealth?), TypeInfoPropertyName = "NullableUpdateRunStatusBodyHealth2")]
@@ -117,6 +121,7 @@ namespace Supabase
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.ListActionRunResponseOutputItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.ListActionRunResponseOutputItemRunStep>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.ActionRunResponseOutputRunStep>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.ActionRunApiError>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.BranchResponseOutput>))]
     internal sealed partial class EnvironmentsSourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
@@ -263,6 +268,10 @@ namespace Supabase
                     || typeToConvert == typeof(global::Supabase.ActionRunResponseOutputRunStepStatus)
 
                     || typeToConvert == typeof(global::Supabase.ActionRunResponseOutputRunStepStatus?)
+
+                    || typeToConvert == typeof(global::Supabase.ActionRunApiErrorStep)
+
+                    || typeToConvert == typeof(global::Supabase.ActionRunApiErrorStep?)
 
                     || typeToConvert == typeof(global::Supabase.UpdateRunStatusBodyClone)
 
@@ -431,6 +440,16 @@ namespace Supabase
                 if (typeToConvert == typeof(global::Supabase.ActionRunResponseOutputRunStepStatus?))
                 {
                     return new global::Supabase.JsonConverters.ActionRunResponseOutputRunStepStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Supabase.ActionRunApiErrorStep))
+                {
+                    return new global::Supabase.JsonConverters.ActionRunApiErrorStepJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Supabase.ActionRunApiErrorStep?))
+                {
+                    return new global::Supabase.JsonConverters.ActionRunApiErrorStepNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Supabase.UpdateRunStatusBodyClone))

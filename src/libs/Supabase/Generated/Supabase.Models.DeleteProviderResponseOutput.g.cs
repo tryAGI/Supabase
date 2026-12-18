@@ -18,12 +18,6 @@ namespace Supabase
         /// <summary>
         ///
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("saml")]
-        public global::Supabase.DeleteProviderResponseOutputSaml? Saml { get; set; }
-
-        /// <summary>
-        ///
-        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("domains")]
         public global::System.Collections.Generic.IList<global::Supabase.DeleteProviderResponseOutputDomain>? Domains { get; set; }
 
@@ -40,6 +34,12 @@ namespace Supabase
         public string? UpdatedAt { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("saml")]
+        public global::Supabase.DeleteProviderResponseOutputSaml? Saml { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -49,25 +49,25 @@ namespace Supabase
         /// Initializes a new instance of the <see cref="DeleteProviderResponseOutput" /> class.
         /// </summary>
         /// <param name="id"></param>
-        /// <param name="saml"></param>
         /// <param name="domains"></param>
         /// <param name="createdAt"></param>
         /// <param name="updatedAt"></param>
+        /// <param name="saml"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public DeleteProviderResponseOutput(
             string id,
-            global::Supabase.DeleteProviderResponseOutputSaml? saml,
             global::System.Collections.Generic.IList<global::Supabase.DeleteProviderResponseOutputDomain>? domains,
             string? createdAt,
-            string? updatedAt)
+            string? updatedAt,
+            global::Supabase.DeleteProviderResponseOutputSaml? saml)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
-            this.Saml = saml;
             this.Domains = domains;
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;
+            this.Saml = saml;
         }
 
         /// <summary>

@@ -18,12 +18,6 @@ namespace Supabase
         /// <summary>
         ///
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("saml")]
-        public global::Supabase.ListProvidersResponseOutputItemSaml? Saml { get; set; }
-
-        /// <summary>
-        ///
-        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("domains")]
         public global::System.Collections.Generic.IList<global::Supabase.ListProvidersResponseOutputItemDomain>? Domains { get; set; }
 
@@ -40,6 +34,12 @@ namespace Supabase
         public string? UpdatedAt { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("saml")]
+        public global::Supabase.ListProvidersResponseOutputItemSaml? Saml { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -49,25 +49,25 @@ namespace Supabase
         /// Initializes a new instance of the <see cref="ListProvidersResponseOutputItem" /> class.
         /// </summary>
         /// <param name="id"></param>
-        /// <param name="saml"></param>
         /// <param name="domains"></param>
         /// <param name="createdAt"></param>
         /// <param name="updatedAt"></param>
+        /// <param name="saml"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ListProvidersResponseOutputItem(
             string id,
-            global::Supabase.ListProvidersResponseOutputItemSaml? saml,
             global::System.Collections.Generic.IList<global::Supabase.ListProvidersResponseOutputItemDomain>? domains,
             string? createdAt,
-            string? updatedAt)
+            string? updatedAt,
+            global::Supabase.ListProvidersResponseOutputItemSaml? saml)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
-            this.Saml = saml;
             this.Domains = domains;
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;
+            this.Saml = saml;
         }
 
         /// <summary>

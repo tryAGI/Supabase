@@ -87,6 +87,10 @@ namespace Supabase
         /// <summary>
         ///
         /// </summary>
+        Spark,
+        /// <summary>
+        ///
+        /// </summary>
         Xlarge,
     }
 
@@ -121,6 +125,7 @@ namespace Supabase
                 OrganizationProjectsResponseOutputProjectDatabaseInfraComputeSize.Nano => "nano",
                 OrganizationProjectsResponseOutputProjectDatabaseInfraComputeSize.Pico => "pico",
                 OrganizationProjectsResponseOutputProjectDatabaseInfraComputeSize.Small => "small",
+                OrganizationProjectsResponseOutputProjectDatabaseInfraComputeSize.Spark => "spark",
                 OrganizationProjectsResponseOutputProjectDatabaseInfraComputeSize.Xlarge => "xlarge",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -151,6 +156,7 @@ namespace Supabase
                 "nano" => OrganizationProjectsResponseOutputProjectDatabaseInfraComputeSize.Nano,
                 "pico" => OrganizationProjectsResponseOutputProjectDatabaseInfraComputeSize.Pico,
                 "small" => OrganizationProjectsResponseOutputProjectDatabaseInfraComputeSize.Small,
+                "spark" => OrganizationProjectsResponseOutputProjectDatabaseInfraComputeSize.Spark,
                 "xlarge" => OrganizationProjectsResponseOutputProjectDatabaseInfraComputeSize.Xlarge,
                 _ => null,
             };

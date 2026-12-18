@@ -19,8 +19,7 @@ namespace Supabase
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("primary_email")]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required string PrimaryEmail { get; set; }
+        public string? PrimaryEmail { get; set; }
 
         /// <summary>
         ///
@@ -39,18 +38,18 @@ namespace Supabase
         /// Initializes a new instance of the <see cref="V1ProfileResponseOutput" /> class.
         /// </summary>
         /// <param name="gotrueId"></param>
-        /// <param name="primaryEmail"></param>
         /// <param name="username"></param>
+        /// <param name="primaryEmail"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public V1ProfileResponseOutput(
             string gotrueId,
-            string primaryEmail,
-            string username)
+            string username,
+            string? primaryEmail)
         {
             this.GotrueId = gotrueId ?? throw new global::System.ArgumentNullException(nameof(gotrueId));
-            this.PrimaryEmail = primaryEmail ?? throw new global::System.ArgumentNullException(nameof(primaryEmail));
+            this.PrimaryEmail = primaryEmail;
             this.Username = username ?? throw new global::System.ArgumentNullException(nameof(username));
         }
 

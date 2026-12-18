@@ -27,11 +27,13 @@ namespace Supabase
             };
         partial void PrepareV1ScrapeProjectMetricsArguments(
             global::System.Net.Http.HttpClient httpClient,
-            ref string @ref);
+            ref string @ref,
+            ref string? instanceId);
         partial void PrepareV1ScrapeProjectMetricsRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
-            string @ref);
+            string @ref,
+            string? instanceId);
         partial void ProcessV1ScrapeProjectMetricsResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -43,21 +45,58 @@ namespace Supabase
 
         /// <summary>
         /// Scrape a project's metrics<br/>
-        /// Prometheus scrape endpoint. Returns metrics of a customer project in the Prometheus open exposition format.
+        /// This Prometheus scrape endpoint returns the metrics of a project in the Prometheus or OpenMetrics text format. It accepts a Management API access token.<br/>
+        /// Use a scoped access token with **Logs** set to **Read only**. By default, this endpoint accepts up to 10 requests per minute for each user and project. All the scrape jobs that use your tokens for the same project share this limit, so keep the scrapes of one project at 10 requests per minute or fewer.<br/>
+        /// Without `instance_id`, the response contains the metrics of the primary database. Set `instance_id` to the project ref for the primary database, or to the identifier of an active read replica of the project. Any other value returns a 404.<br/>
+        /// The endpoint returns the full set of metrics on each request, so scrape once per minute.<br/>
+        /// Example Prometheus scrape configuration:<br/>
+        /// ```yaml<br/>
+        /// scrape_configs:<br/>
+        ///   - job_name: supabase<br/>
+        ///     scrape_interval: 60s<br/>
+        ///     scrape_timeout: 15s<br/>
+        ///     scheme: https<br/>
+        ///     metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/metrics<br/>
+        ///     authorization:<br/>
+        ///       type: Bearer<br/>
+        ///       credentials: 'YOUR_ACCESS_TOKEN'<br/>
+        ///     static_configs:<br/>
+        ///       - targets: ['api.supabase.com:443']<br/>
+        ///   # To scrape a read replica, uncomment this job:<br/>
+        ///   # - job_name: supabase-read-replica<br/>
+        ///   #   scrape_interval: 60s<br/>
+        ///   #   scrape_timeout: 15s<br/>
+        ///   #   scheme: https<br/>
+        ///   #   metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/metrics<br/>
+        ///   #   params:<br/>
+        ///   #     instance_id: ['YOUR_READ_REPLICA_ID']<br/>
+        ///   #   authorization:<br/>
+        ///   #     type: Bearer<br/>
+        ///   #     credentials: 'YOUR_ACCESS_TOKEN'<br/>
+        ///   #   static_configs:<br/>
+        ///   #     - targets: ['api.supabase.com:443']<br/>
+        /// ```<br/>
+        /// Replace `YOUR_PROJECT_REF` with your project ref, and `YOUR_ACCESS_TOKEN` with your token.<br/>
+        /// The request to the project times out after 10 seconds, so set `scrape_timeout` to more than 10 seconds.<br/>
+        /// To scrape a read replica, uncomment the `supabase-read-replica` job and replace `YOUR_READ_REPLICA_ID` with the identifier of the read replica. The job sends it as the `instance_id` query parameter.<br/>
+        /// For setup guides and dashboards, see the [Metrics API documentation](https://supabase.com/docs/guides/observability/metrics).
         /// </summary>
         /// <param name="ref">
         /// Example: abcdefghijklmnopqrst
         /// </param>
+        /// <param name="instanceId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Supabase.ApiException"></exception>
         public async global::System.Threading.Tasks.Task<string> V1ScrapeProjectMetricsAsync(
             string @ref,
+            string? instanceId = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await V1ScrapeProjectMetricsAsResponseAsync(
                 @ref: @ref,
+                instanceId: instanceId,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -66,16 +105,52 @@ namespace Supabase
         }
         /// <summary>
         /// Scrape a project's metrics<br/>
-        /// Prometheus scrape endpoint. Returns metrics of a customer project in the Prometheus open exposition format.
+        /// This Prometheus scrape endpoint returns the metrics of a project in the Prometheus or OpenMetrics text format. It accepts a Management API access token.<br/>
+        /// Use a scoped access token with **Logs** set to **Read only**. By default, this endpoint accepts up to 10 requests per minute for each user and project. All the scrape jobs that use your tokens for the same project share this limit, so keep the scrapes of one project at 10 requests per minute or fewer.<br/>
+        /// Without `instance_id`, the response contains the metrics of the primary database. Set `instance_id` to the project ref for the primary database, or to the identifier of an active read replica of the project. Any other value returns a 404.<br/>
+        /// The endpoint returns the full set of metrics on each request, so scrape once per minute.<br/>
+        /// Example Prometheus scrape configuration:<br/>
+        /// ```yaml<br/>
+        /// scrape_configs:<br/>
+        ///   - job_name: supabase<br/>
+        ///     scrape_interval: 60s<br/>
+        ///     scrape_timeout: 15s<br/>
+        ///     scheme: https<br/>
+        ///     metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/metrics<br/>
+        ///     authorization:<br/>
+        ///       type: Bearer<br/>
+        ///       credentials: 'YOUR_ACCESS_TOKEN'<br/>
+        ///     static_configs:<br/>
+        ///       - targets: ['api.supabase.com:443']<br/>
+        ///   # To scrape a read replica, uncomment this job:<br/>
+        ///   # - job_name: supabase-read-replica<br/>
+        ///   #   scrape_interval: 60s<br/>
+        ///   #   scrape_timeout: 15s<br/>
+        ///   #   scheme: https<br/>
+        ///   #   metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/metrics<br/>
+        ///   #   params:<br/>
+        ///   #     instance_id: ['YOUR_READ_REPLICA_ID']<br/>
+        ///   #   authorization:<br/>
+        ///   #     type: Bearer<br/>
+        ///   #     credentials: 'YOUR_ACCESS_TOKEN'<br/>
+        ///   #   static_configs:<br/>
+        ///   #     - targets: ['api.supabase.com:443']<br/>
+        /// ```<br/>
+        /// Replace `YOUR_PROJECT_REF` with your project ref, and `YOUR_ACCESS_TOKEN` with your token.<br/>
+        /// The request to the project times out after 10 seconds, so set `scrape_timeout` to more than 10 seconds.<br/>
+        /// To scrape a read replica, uncomment the `supabase-read-replica` job and replace `YOUR_READ_REPLICA_ID` with the identifier of the read replica. The job sends it as the `instance_id` query parameter.<br/>
+        /// For setup guides and dashboards, see the [Metrics API documentation](https://supabase.com/docs/guides/observability/metrics).
         /// </summary>
         /// <param name="ref">
         /// Example: abcdefghijklmnopqrst
         /// </param>
+        /// <param name="instanceId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Supabase.ApiException"></exception>
         public async global::System.Threading.Tasks.Task<global::Supabase.AutoSDKHttpResponse<string>> V1ScrapeProjectMetricsAsResponseAsync(
             string @ref,
+            string? instanceId = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -83,7 +158,8 @@ namespace Supabase
                 client: HttpClient);
             PrepareV1ScrapeProjectMetricsArguments(
                 httpClient: HttpClient,
-                @ref: ref @ref);
+                @ref: ref @ref,
+                instanceId: ref instanceId);
 
 
             var __authorizations = global::Supabase.EndPointSecurityResolver.ResolveAuthorizations(
@@ -109,8 +185,11 @@ namespace Supabase
             {
 
                             var __pathBuilder = new global::Supabase.PathBuilder(
-                                path: $"/v1/projects/{@ref}/analytics/endpoints/metrics",
+                                path: $"/v1/projects/{@ref}/analytics/metrics",
                                 baseUri: HttpClient.BaseAddress);
+                            __pathBuilder
+                                .AddOptionalParameter("instance_id", instanceId)
+                                ;
                             var __path = __pathBuilder.ToString();
                 __path = global::Supabase.AutoSDKRequestOptionsSupport.AppendQueryParameters(
                     path: __path,
@@ -155,7 +234,8 @@ namespace Supabase
                 PrepareV1ScrapeProjectMetricsRequest(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
-                    @ref: @ref);
+                    @ref: @ref,
+                    instanceId: instanceId);
 
                 return __httpRequest;
             }
@@ -174,7 +254,7 @@ namespace Supabase
                             context: global::Supabase.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "V1ScrapeProjectMetrics",
                                 methodName: "V1ScrapeProjectMetricsAsync",
-                                pathTemplate: "$\"/v1/projects/{@ref}/analytics/endpoints/metrics\"",
+                                pathTemplate: "$\"/v1/projects/{@ref}/analytics/metrics\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -208,7 +288,7 @@ namespace Supabase
                             context: global::Supabase.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "V1ScrapeProjectMetrics",
                                 methodName: "V1ScrapeProjectMetricsAsync",
-                                pathTemplate: "$\"/v1/projects/{@ref}/analytics/endpoints/metrics\"",
+                                pathTemplate: "$\"/v1/projects/{@ref}/analytics/metrics\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -249,7 +329,7 @@ namespace Supabase
                             context: global::Supabase.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "V1ScrapeProjectMetrics",
                                 methodName: "V1ScrapeProjectMetricsAsync",
-                                pathTemplate: "$\"/v1/projects/{@ref}/analytics/endpoints/metrics\"",
+                                pathTemplate: "$\"/v1/projects/{@ref}/analytics/metrics\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -297,7 +377,7 @@ namespace Supabase
                             context: global::Supabase.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "V1ScrapeProjectMetrics",
                                 methodName: "V1ScrapeProjectMetricsAsync",
-                                pathTemplate: "$\"/v1/projects/{@ref}/analytics/endpoints/metrics\"",
+                                pathTemplate: "$\"/v1/projects/{@ref}/analytics/metrics\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -319,7 +399,7 @@ namespace Supabase
                             context: global::Supabase.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "V1ScrapeProjectMetrics",
                                 methodName: "V1ScrapeProjectMetricsAsync",
-                                pathTemplate: "$\"/v1/projects/{@ref}/analytics/endpoints/metrics\"",
+                                pathTemplate: "$\"/v1/projects/{@ref}/analytics/metrics\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -425,6 +505,38 @@ namespace Supabase
                                     message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_403,
                                     responseBody: __content_403,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            //
+                            if ((int)__response.StatusCode == 404)
+                            {
+                                string? __content_404 = null;
+                                global::System.Exception? __exception_404 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                    }
+                                    else
+                                    {
+                                        __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_404 = __ex;
+                                }
+
+
+                                throw global::Supabase.ApiException.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_404 is { Length: > 0 } ? __content_404 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_404,
+                                    responseBody: __content_404,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,

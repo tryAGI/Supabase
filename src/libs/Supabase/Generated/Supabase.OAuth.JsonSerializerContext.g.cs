@@ -17,12 +17,16 @@ namespace Supabase
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(long))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Guid))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.OAuthTokenBody))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.OAuthTokenBodyGrantType), TypeInfoPropertyName = "OAuthTokenBodyGrantType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.OAuthTokenResponseOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.OAuthTokenResponseOutputTokenType), TypeInfoPropertyName = "OAuthTokenResponseOutputTokenType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.OAuthRevokeTokenBody))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.ProjectOAuthTokenBody))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.ProjectOAuthTokenResponseOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.ProjectOAuthTokenResponseOutputIssuedTokenType), TypeInfoPropertyName = "ProjectOAuthTokenResponseOutputIssuedTokenType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.ProjectOAuthTokenResponseOutputTokenType), TypeInfoPropertyName = "ProjectOAuthTokenResponseOutputTokenType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1AuthorizeUserResponseType), TypeInfoPropertyName = "V1AuthorizeUserResponseType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1AuthorizeUserCodeChallengeMethod), TypeInfoPropertyName = "V1AuthorizeUserCodeChallengeMethod2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1OauthAuthorizeProjectClaimResponseType), TypeInfoPropertyName = "V1OauthAuthorizeProjectClaimResponseType2")]
@@ -31,6 +35,8 @@ namespace Supabase
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Guid?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.OAuthTokenBodyGrantType?), TypeInfoPropertyName = "NullableOAuthTokenBodyGrantType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.OAuthTokenResponseOutputTokenType?), TypeInfoPropertyName = "NullableOAuthTokenResponseOutputTokenType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.ProjectOAuthTokenResponseOutputIssuedTokenType?), TypeInfoPropertyName = "NullableProjectOAuthTokenResponseOutputIssuedTokenType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.ProjectOAuthTokenResponseOutputTokenType?), TypeInfoPropertyName = "NullableProjectOAuthTokenResponseOutputTokenType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1AuthorizeUserResponseType?), TypeInfoPropertyName = "NullableV1AuthorizeUserResponseType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1AuthorizeUserCodeChallengeMethod?), TypeInfoPropertyName = "NullableV1AuthorizeUserCodeChallengeMethod2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1OauthAuthorizeProjectClaimResponseType?), TypeInfoPropertyName = "NullableV1OauthAuthorizeProjectClaimResponseType2")]
@@ -128,6 +134,14 @@ namespace Supabase
 
                     || typeToConvert == typeof(global::Supabase.OAuthTokenResponseOutputTokenType?)
 
+                    || typeToConvert == typeof(global::Supabase.ProjectOAuthTokenResponseOutputIssuedTokenType)
+
+                    || typeToConvert == typeof(global::Supabase.ProjectOAuthTokenResponseOutputIssuedTokenType?)
+
+                    || typeToConvert == typeof(global::Supabase.ProjectOAuthTokenResponseOutputTokenType)
+
+                    || typeToConvert == typeof(global::Supabase.ProjectOAuthTokenResponseOutputTokenType?)
+
                     || typeToConvert == typeof(global::Supabase.V1AuthorizeUserResponseType)
 
                     || typeToConvert == typeof(global::Supabase.V1AuthorizeUserResponseType?)
@@ -167,6 +181,26 @@ namespace Supabase
                 if (typeToConvert == typeof(global::Supabase.OAuthTokenResponseOutputTokenType?))
                 {
                     return new global::Supabase.JsonConverters.OAuthTokenResponseOutputTokenTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Supabase.ProjectOAuthTokenResponseOutputIssuedTokenType))
+                {
+                    return new global::Supabase.JsonConverters.ProjectOAuthTokenResponseOutputIssuedTokenTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Supabase.ProjectOAuthTokenResponseOutputIssuedTokenType?))
+                {
+                    return new global::Supabase.JsonConverters.ProjectOAuthTokenResponseOutputIssuedTokenTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Supabase.ProjectOAuthTokenResponseOutputTokenType))
+                {
+                    return new global::Supabase.JsonConverters.ProjectOAuthTokenResponseOutputTokenTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Supabase.ProjectOAuthTokenResponseOutputTokenType?))
+                {
+                    return new global::Supabase.JsonConverters.ProjectOAuthTokenResponseOutputTokenTypeNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Supabase.V1AuthorizeUserResponseType))

@@ -41,6 +41,12 @@ namespace Supabase
         public global::Supabase.ListProvidersResponseOutputItemSamlNameIdFormat? NameIdFormat { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("dedicated_scope")]
+        public bool? DedicatedScope { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -54,6 +60,7 @@ namespace Supabase
         /// <param name="metadataXml"></param>
         /// <param name="attributeMapping"></param>
         /// <param name="nameIdFormat"></param>
+        /// <param name="dedicatedScope"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -62,13 +69,15 @@ namespace Supabase
             string? metadataUrl,
             string? metadataXml,
             global::Supabase.ListProvidersResponseOutputItemSamlAttributeMapping? attributeMapping,
-            global::Supabase.ListProvidersResponseOutputItemSamlNameIdFormat? nameIdFormat)
+            global::Supabase.ListProvidersResponseOutputItemSamlNameIdFormat? nameIdFormat,
+            bool? dedicatedScope)
         {
             this.EntityId = entityId ?? throw new global::System.ArgumentNullException(nameof(entityId));
             this.MetadataUrl = metadataUrl;
             this.MetadataXml = metadataXml;
             this.AttributeMapping = attributeMapping;
             this.NameIdFormat = nameIdFormat;
+            this.DedicatedScope = dedicatedScope;
         }
 
         /// <summary>

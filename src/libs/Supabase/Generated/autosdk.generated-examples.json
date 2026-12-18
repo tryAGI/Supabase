@@ -2,17 +2,28 @@
   "Examples": [
     {
       "Order": 1,
+      "Title": "Gets all project\u0027s logs in a single log stream",
+      "Slug": "v1-post-project-logs",
+      "Description": "Executes an SQL or LQL query on the project\u0027s unified logs stream.\n\n  Either the \u0060iso_timestamp_start\u0060 and \u0060iso_timestamp_end\u0060 parameters must be provided.\n  If both are not provided, only the last 1 minute of logs will be queried.\n  The timestamp range must be no more than 24 hours and is rounded to the nearest minute. If the range is more than 24 hours, a validation error will be thrown.\n\n  Filter by the \u0060source\u0060 column to specify specific log sources, such as edge_logs, postgres_logs, etc.\n\n  Note: SQL must be written in **ClickHouse SQL dialect**.",
+      "Language": "http",
+      "Code": "### Gets all project\u0027s logs in a single log stream\n# @name v1-post-project-logs\nPOST {{host}}/v1/projects/{{ref}}/analytics/endpoints/logs\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022sql\u0022: \u0022select event_message from edge_logs limit 10\u0022,\n  \u0022iso_timestamp_start\u0022: \u00222025-03-01T00:00:00Z\u0022,\n  \u0022iso_timestamp_end\u0022: \u00222025-03-01T23:59:59Z\u0022\n}\n\n## Responses\n# 200\n# Content-Type: application/json\n# 401\n# Description: Unauthorized\n# 402\n# Description: Usage exceeded. Enable additional usage to continue querying\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded",
+      "Format": "http",
+      "OperationId": "v1-post-project-logs",
+      "Setup": null
+    },
+    {
+      "Order": 2,
       "Title": "Creates a new SSO provider",
       "Slug": "v1-create-a-sso-provider",
       "Description": "Generated from OpenAPI examples.",
       "Language": "http",
-      "Code": "### Creates a new SSO provider\n# @name v1-create-a-sso-provider\nPOST {{host}}/v1/projects/{{ref}}/config/auth/sso/providers\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022type\u0022: \u0022saml\u0022,\n  \u0022metadata_url\u0022: \u0022https://sso.acme.com/metadata.xml\u0022,\n  \u0022domains\u0022: [\n    \u0022acme.com\u0022\n  ],\n  \u0022attribute_mapping\u0022: {\n    \u0022keys\u0022: {\n      \u0022email\u0022: {\n        \u0022name\u0022: \u0022email\u0022\n      },\n      \u0022first_name\u0022: {\n        \u0022name\u0022: \u0022first_name\u0022\n      },\n      \u0022last_name\u0022: {\n        \u0022name\u0022: \u0022last_name\u0022\n      }\n    }\n  }\n}\n\n## Responses\n# 201\n# Content-Type: application/json\n# 401\n# Description: Unauthorized\n# 403\n# Description: Forbidden action\n# 404\n# Description: SAML 2.0 support is not enabled for this project\n# 429\n# Description: Rate limit exceeded",
+      "Code": "### Creates a new SSO provider\n# @name v1-create-a-sso-provider\nPOST {{host}}/v1/projects/{{ref}}/config/auth/sso/providers\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022type\u0022: \u0022saml\u0022,\n  \u0022metadata_url\u0022: \u0022https://sso.acme.com/metadata.xml\u0022,\n  \u0022domains\u0022: [\n    \u0022acme.com\u0022\n  ],\n  \u0022attribute_mapping\u0022: {\n    \u0022keys\u0022: {\n      \u0022email\u0022: {\n        \u0022name\u0022: \u0022email\u0022\n      },\n      \u0022first_name\u0022: {\n        \u0022name\u0022: \u0022first_name\u0022\n      },\n      \u0022last_name\u0022: {\n        \u0022name\u0022: \u0022last_name\u0022\n      }\n    }\n  }\n}\n\n## Responses\n# 201\n# Content-Type: application/json\n# 401\n# Description: Unauthorized\n# 402\n# Description: This feature requires the Pro, Team, or Enterprise organization plan.\n# Content-Type: application/json\n# 403\n# Description: Forbidden action\n# 404\n# Description: SAML 2.0 support is not enabled for this project\n# 429\n# Description: Rate limit exceeded",
       "Format": "http",
       "OperationId": "v1-create-a-sso-provider",
       "Setup": null
     },
     {
-      "Order": 2,
+      "Order": 3,
       "Title": "Create a new signing key for the project in standby status",
       "Slug": "v1-create-project-signing-key",
       "Description": "Generated from OpenAPI examples.",
@@ -23,7 +34,7 @@
       "Setup": null
     },
     {
-      "Order": 3,
+      "Order": 4,
       "Title": "Creates a new third-party auth integration",
       "Slug": "v1-create-project-tpa-integration",
       "Description": "Generated from OpenAPI examples.",
@@ -34,18 +45,18 @@
       "Setup": null
     },
     {
-      "Order": 4,
+      "Order": 5,
       "Title": "Updates a SSO provider by its UUID",
       "Slug": "v1-update-a-sso-provider",
       "Description": "Generated from OpenAPI examples.",
       "Language": "http",
-      "Code": "### Updates a SSO provider by its UUID\n# @name v1-update-a-sso-provider\nPUT {{host}}/v1/projects/{{ref}}/config/auth/sso/providers/{{provider_id}}\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022metadata_url\u0022: \u0022https://sso.acme.com/metadata.xml\u0022,\n  \u0022domains\u0022: [\n    \u0022acme.com\u0022,\n    \u0022contractors.acme.com\u0022\n  ]\n}\n\n## Responses\n# 200\n# Content-Type: application/json\n# 401\n# Description: Unauthorized\n# 403\n# Description: Forbidden action\n# 404\n# Description: Either SAML 2.0 was not enabled for this project, or the provider does not exist\n# 429\n# Description: Rate limit exceeded",
+      "Code": "### Updates a SSO provider by its UUID\n# @name v1-update-a-sso-provider\nPUT {{host}}/v1/projects/{{ref}}/config/auth/sso/providers/{{provider_id}}\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022metadata_url\u0022: \u0022https://sso.acme.com/metadata.xml\u0022,\n  \u0022domains\u0022: [\n    \u0022acme.com\u0022,\n    \u0022contractors.acme.com\u0022\n  ]\n}\n\n## Responses\n# 200\n# Content-Type: application/json\n# 401\n# Description: Unauthorized\n# 402\n# Description: This feature requires the Pro, Team, or Enterprise organization plan.\n# Content-Type: application/json\n# 403\n# Description: Forbidden action\n# 404\n# Description: Either SAML 2.0 was not enabled for this project, or the provider does not exist\n# 429\n# Description: Rate limit exceeded",
       "Format": "http",
       "OperationId": "v1-update-a-sso-provider",
       "Setup": null
     },
     {
-      "Order": 5,
+      "Order": 6,
       "Title": "Updates a project\u0027s auth config",
       "Slug": "v1-update-auth-service-config",
       "Description": "Generated from OpenAPI examples.",
@@ -56,7 +67,7 @@
       "Setup": null
     },
     {
-      "Order": 6,
+      "Order": 7,
       "Title": "Update a signing key, mainly its status",
       "Slug": "v1-update-project-signing-key",
       "Description": "Generated from OpenAPI examples.",
@@ -67,7 +78,7 @@
       "Setup": null
     },
     {
-      "Order": 7,
+      "Order": 8,
       "Title": "Apply or update billing addons, including compute instance size",
       "Slug": "v1-apply-project-addon",
       "Description": "Selects an addon variant, for example scaling the project\u2019s compute instance up or down, and applies it to the project.",
@@ -78,7 +89,7 @@
       "Setup": null
     },
     {
-      "Order": 8,
+      "Order": 9,
       "Title": "Accepts invitation for JIT database access",
       "Slug": "v1-accept-invite-external-jit-access",
       "Description": "Accepts the invitation to JIT database access",
@@ -89,7 +100,7 @@
       "Setup": null
     },
     {
-      "Order": 9,
+      "Order": 10,
       "Title": "Apply a database migration",
       "Slug": "v1-apply-a-migration",
       "Description": "Generated from OpenAPI examples.",
@@ -100,7 +111,7 @@
       "Setup": null
     },
     {
-      "Order": 10,
+      "Order": 11,
       "Title": "Authorize user-id to role mappings for JIT access",
       "Slug": "v1-authorize-jit-access",
       "Description": "Authorizes the request to assume a role in the project database",
@@ -111,7 +122,7 @@
       "Setup": null
     },
     {
-      "Order": 11,
+      "Order": 12,
       "Title": "Create a login role for CLI with temporary password",
       "Slug": "v1-create-login-role",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
@@ -122,7 +133,7 @@
       "Setup": null
     },
     {
-      "Order": 12,
+      "Order": 13,
       "Title": "Initiates a creation of a restore point for a database",
       "Slug": "v1-create-restore-point",
       "Description": "Generated from OpenAPI examples.",
@@ -133,7 +144,7 @@
       "Setup": null
     },
     {
-      "Order": 13,
+      "Order": 14,
       "Title": "Invites an external user to a database for JIT access",
       "Slug": "v1-invite-external-jit-access",
       "Description": "Invites the external user and sets initial roles that can be assumed and for how long",
@@ -144,7 +155,7 @@
       "Setup": null
     },
     {
-      "Order": 14,
+      "Order": 15,
       "Title": "Patch an existing entry in migration history",
       "Slug": "v1-patch-a-migration",
       "Description": "Generated from OpenAPI examples.",
@@ -155,7 +166,7 @@
       "Setup": null
     },
     {
-      "Order": 15,
+      "Order": 16,
       "Title": "Partially updates project\u0027s Postgres config",
       "Slug": "v1-patch-postgres-config",
       "Description": "Generated from OpenAPI examples.",
@@ -166,18 +177,18 @@
       "Setup": null
     },
     {
-      "Order": 16,
+      "Order": 17,
       "Title": "Run a sql query as supabase_read_only_user",
       "Slug": "v1-read-only-query",
       "Description": "All entity references must be schema qualified.\n\nThis endpoint is currently in its **Beta** stage.",
       "Language": "http",
-      "Code": "### Run a sql query as supabase_read_only_user\n# @name v1-read-only-query\nPOST {{host}}/v1/projects/{{ref}}/database/query/read-only\nAuthorization: Bearer {{token}}\nContent-Type: application/json\n\n{\n  \u0022query\u0022: \u0022select * from pg_stat_activity limit 1;\u0022\n}\n\n## Responses\n# 401\n# Description: Unauthorized\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded\n# 500\n# Description: Failed to run read-only sql query",
+      "Code": "### Run a sql query as supabase_read_only_user\n# @name v1-read-only-query\nPOST {{host}}/v1/projects/{{ref}}/database/query/read-only\nAuthorization: Bearer {{token}}\nContent-Type: application/json\n\n{\n  \u0022query\u0022: \u0022select * from pg_stat_activity limit 1;\u0022,\n  \u0022disable_statement_timeout\u0022: false\n}\n\n## Responses\n# 401\n# Description: Unauthorized\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded\n# 500\n# Description: Failed to run read-only sql query",
       "Format": "http",
       "OperationId": "v1-read-only-query",
       "Setup": null
     },
     {
-      "Order": 17,
+      "Order": 18,
       "Title": "Remove a read replica",
       "Slug": "v1-remove-a-read-replica",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
@@ -188,7 +199,7 @@
       "Setup": null
     },
     {
-      "Order": 18,
+      "Order": 19,
       "Title": "Restores a physical backup for a database",
       "Slug": "v1-restore-physical-backup",
       "Description": "Generated from OpenAPI examples.",
@@ -199,29 +210,29 @@
       "Setup": null
     },
     {
-      "Order": 19,
+      "Order": 20,
       "Title": "Restores a PITR backup for a database",
       "Slug": "v1-restore-pitr-backup",
       "Description": "Generated from OpenAPI examples.",
       "Language": "http",
-      "Code": "### Restores a PITR backup for a database\n# @name v1-restore-pitr-backup\nPOST {{host}}/v1/projects/{{ref}}/database/backups/restore-pitr\nAuthorization: Bearer {{token}}\nContent-Type: application/json\n\n{\n  \u0022recovery_time_target_unix\u0022: 1740787200\n}\n\n## Responses\n# 401\n# Description: Unauthorized\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded",
+      "Code": "### Restores a PITR backup for a database\n# @name v1-restore-pitr-backup\nPOST {{host}}/v1/projects/{{ref}}/database/backups/restore-pitr\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022recovery_time_target_unix\u0022: 1740787200\n}\n\n## Responses\n# 400\n# Description: The project does not have the PITR add-on, or the request cannot be fulfilled\n# Content-Type: application/json\n# 401\n# Description: Unauthorized\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded",
       "Format": "http",
       "OperationId": "v1-restore-pitr-backup",
       "Setup": null
     },
     {
-      "Order": 20,
+      "Order": 21,
       "Title": "Run sql query",
       "Slug": "v1-run-a-query",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
       "Language": "http",
-      "Code": "### Run sql query\n# @name v1-run-a-query\nPOST {{host}}/v1/projects/{{ref}}/database/query\nAuthorization: Bearer {{token}}\nContent-Type: application/json\n\n{\n  \u0022query\u0022: \u0022select * from pg_stat_activity limit 1;\u0022,\n  \u0022read_only\u0022: true\n}\n\n## Responses\n# 401\n# Description: Unauthorized\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded\n# 500\n# Description: Failed to run sql query",
+      "Code": "### Run sql query\n# @name v1-run-a-query\nPOST {{host}}/v1/projects/{{ref}}/database/query\nAuthorization: Bearer {{token}}\nContent-Type: application/json\n\n{\n  \u0022query\u0022: \u0022select * from pg_stat_activity limit 1;\u0022,\n  \u0022read_only\u0022: true,\n  \u0022disable_statement_timeout\u0022: false\n}\n\n## Responses\n# 401\n# Description: Unauthorized\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded\n# 500\n# Description: Failed to run sql query",
       "Format": "http",
       "OperationId": "v1-run-a-query",
       "Setup": null
     },
     {
-      "Order": 21,
+      "Order": 22,
       "Title": "Set up a read replica",
       "Slug": "v1-setup-a-read-replica",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
@@ -232,7 +243,7 @@
       "Setup": null
     },
     {
-      "Order": 22,
+      "Order": 23,
       "Title": "Initiates an undo to a given restore point",
       "Slug": "v1-undo",
       "Description": "Generated from OpenAPI examples.",
@@ -243,7 +254,7 @@
       "Setup": null
     },
     {
-      "Order": 23,
+      "Order": 24,
       "Title": "Updates the backup schedule time for a project",
       "Slug": "v1-update-backup-schedule",
       "Description": "Sets the time at which the daily backup runs. The change takes effect on the next backup window that includes the new time. If the new time has already passed for today, the first backup at the new time will occur the following day. It can only be updated 3 times per 24 hours.",
@@ -254,7 +265,7 @@
       "Setup": null
     },
     {
-      "Order": 24,
+      "Order": 25,
       "Title": "Updates the database password",
       "Slug": "v1-update-database-password",
       "Description": "Generated from OpenAPI examples.",
@@ -265,7 +276,7 @@
       "Setup": null
     },
     {
-      "Order": 25,
+      "Order": 26,
       "Title": "Updates a user mapping for JIT access",
       "Slug": "v1-update-jit-access",
       "Description": "Modifies the roles that can be assumed and for how long",
@@ -276,10 +287,10 @@
       "Setup": null
     },
     {
-      "Order": 26,
+      "Order": 27,
       "Title": "Update project\u0027s temporary access configuration.",
       "Slug": "v1-update-jit-access-config",
-      "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
+      "Description": "Generated from OpenAPI examples.",
       "Language": "http",
       "Code": "### Update project\u0027s temporary access configuration.\n# @name v1-update-jit-access-config\nPUT {{host}}/v1/projects/{{ref}}/jit-access\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022state\u0022: \u0022enabled\u0022\n}\n\n## Responses\n# 200\n# Content-Type: application/json\n# 401\n# Description: Unauthorized\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded\n# 500\n# Description: Failed to update project\u0027s temporary access configuration.",
       "Format": "http",
@@ -287,7 +298,7 @@
       "Setup": null
     },
     {
-      "Order": 27,
+      "Order": 28,
       "Title": "Updates project\u0027s supavisor config",
       "Slug": "v1-update-pooler-config",
       "Description": "Generated from OpenAPI examples.",
@@ -298,7 +309,7 @@
       "Setup": null
     },
     {
-      "Order": 28,
+      "Order": 29,
       "Title": "Updates project\u0027s Postgres config",
       "Slug": "v1-update-postgres-config",
       "Description": "Generated from OpenAPI examples.",
@@ -309,7 +320,7 @@
       "Setup": null
     },
     {
-      "Order": 29,
+      "Order": 30,
       "Title": "Update project\u0027s SSL enforcement configuration.",
       "Slug": "v1-update-ssl-enforcement-config",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
@@ -320,7 +331,7 @@
       "Setup": null
     },
     {
-      "Order": 30,
+      "Order": 31,
       "Title": "Upsert a database migration without applying",
       "Slug": "v1-upsert-a-migration",
       "Description": "Generated from OpenAPI examples.",
@@ -331,7 +342,7 @@
       "Setup": null
     },
     {
-      "Order": 31,
+      "Order": 32,
       "Title": "Activates a vanity subdomain for a project.",
       "Slug": "v1-activate-vanity-subdomain-config",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
@@ -342,7 +353,7 @@
       "Setup": null
     },
     {
-      "Order": 32,
+      "Order": 33,
       "Title": "Checks vanity subdomain availability",
       "Slug": "v1-check-vanity-subdomain-availability",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
@@ -353,7 +364,7 @@
       "Setup": null
     },
     {
-      "Order": 33,
+      "Order": 34,
       "Title": "Updates project\u0027s custom hostname configuration",
       "Slug": "v1-update-hostname-config",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
@@ -364,10 +375,10 @@
       "Setup": null
     },
     {
-      "Order": 34,
+      "Order": 35,
       "Title": "Bulk update functions",
       "Slug": "v1-bulk-update-functions",
-      "Description": "Bulk update functions. It will create a new function or replace existing. The operation is idempotent. NOTE: You will need to manually bump the version. If you set a version that wasn\u0027t deployed, your function can fail with a \u0060NOT_FOUND_FUNCTION_BLOB\u0060 error. See the [error codes](https://supabase.com/docs/guides/functions/error-codes#notfoundfunctionblob) for details.",
+      "Description": "Bulk update functions. It will create a new function or replace existing. The operation is idempotent. NOTE: You will need to manually bump the version.",
       "Language": "http",
       "Code": "### Bulk update functions\n# @name v1-bulk-update-functions\nPUT {{host}}/v1/projects/{{ref}}/functions\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n[\n  {\n    \u0022id\u0022: \u00223c078cce-ad70-4148-9f37-4da362789053\u0022,\n    \u0022slug\u0022: \u0022hello-world\u0022,\n    \u0022name\u0022: \u0022Hello World\u0022,\n    \u0022status\u0022: \u0022ACTIVE\u0022,\n    \u0022version\u0022: 2,\n    \u0022verify_jwt\u0022: true,\n    \u0022entrypoint_path\u0022: \u0022index.ts\u0022\n  }\n]\n\n## Responses\n# 200\n# Content-Type: application/json\n# 401\n# Description: Unauthorized\n# 402\n# Description: Maximum number of functions reached for Plan\n# Content-Type: application/json\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded\n# 500\n# Description: Failed to update functions",
       "Format": "http",
@@ -375,29 +386,29 @@
       "Setup": null
     },
     {
-      "Order": 35,
+      "Order": 36,
       "Title": "Deploy a function",
       "Slug": "v1-deploy-a-function",
       "Description": "A new endpoint to deploy functions. It will create if function does not exist.",
       "Language": "http",
-      "Code": "### Deploy a function\n# @name v1-deploy-a-function\nPOST {{host}}/v1/projects/{{ref}}/functions/deploy?slug={{slug}}\u0026bundleOnly={{bundleOnly}}\nAuthorization: Bearer {{token}}\nContent-Type: multipart/form-data; boundary=AutoSDKBoundary\nAccept: application/json\n\n--AutoSDKBoundary\nContent-Disposition: form-data; name=\u0022file\u0022; filename=\u0022file.bin\u0022\nContent-Type: application/octet-stream\n\n\u003C ./file.bin\n--AutoSDKBoundary\nContent-Disposition: form-data; name=\u0022metadata\u0022\n\nstring\n--AutoSDKBoundary--\n\n## Responses\n# 201\n# Content-Type: application/json\n# 401\n# Description: Unauthorized\n# 402\n# Description: Maximum number of functions reached for Plan\n# Content-Type: application/json\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded\n# 500\n# Description: Failed to deploy function",
+      "Code": "### Deploy a function\n# @name v1-deploy-a-function\nPOST {{host}}/v1/projects/{{ref}}/functions/deploy?slug={{slug}}\u0026bundleOnly={{bundleOnly}}\u0026forceBundle={{forceBundle}}\nAuthorization: Bearer {{token}}\nContent-Type: multipart/form-data; boundary=AutoSDKBoundary\nAccept: application/json\n\n--AutoSDKBoundary\nContent-Disposition: form-data; name=\u0022file\u0022; filename=\u0022file.bin\u0022\nContent-Type: application/octet-stream\n\n\u003C ./file.bin\n--AutoSDKBoundary\nContent-Disposition: form-data; name=\u0022metadata\u0022\n\nstring\n--AutoSDKBoundary--\n\n## Responses\n# 201\n# Content-Type: application/json\n# 401\n# Description: Unauthorized\n# 402\n# Description: Maximum number of functions reached for Plan\n# Content-Type: application/json\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded\n# 500\n# Description: Failed to deploy function",
       "Format": "http",
       "OperationId": "v1-deploy-a-function",
       "Setup": null
     },
     {
-      "Order": 36,
+      "Order": 37,
       "Title": "Update a function",
       "Slug": "v1-update-a-function",
       "Description": "Updates a function with the specified slug and project.",
       "Language": "http",
-      "Code": "### Update a function\n# @name v1-update-a-function\nPATCH {{host}}/v1/projects/{{ref}}/functions/{{function_slug}}?slug={{slug}}\u0026name={{name}}\u0026verify_jwt={{verify_jwt}}\u0026import_map={{import_map}}\u0026entrypoint_path={{entrypoint_path}}\u0026import_map_path={{import_map_path}}\u0026ezbr_sha256={{ezbr_sha256}}\nAuthorization: Bearer {{token}}\nContent-Type: application/vnd.denoland.eszip\nAccept: application/json\n\n\u003C ./request.bin\n\n## Responses\n# 200\n# Content-Type: application/json\n# 401\n# Description: Unauthorized\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded\n# 500\n# Description: Failed to update function with given slug",
+      "Code": "### Update a function\n# @name v1-update-a-function\nPATCH {{host}}/v1/projects/{{ref}}/functions/{{function_slug}}?slug={{slug}}\u0026name={{name}}\u0026verify_jwt={{verify_jwt}}\u0026import_map={{import_map}}\u0026entrypoint_path={{entrypoint_path}}\u0026import_map_path={{import_map_path}}\u0026source_sha256={{source_sha256}}\u0026ezbr_sha256={{ezbr_sha256}}\nAuthorization: Bearer {{token}}\nContent-Type: application/vnd.denoland.eszip\nAccept: application/json\n\n\u003C ./request.bin\n\n## Responses\n# 200\n# Content-Type: application/json\n# 401\n# Description: Unauthorized\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded\n# 500\n# Description: Failed to update function with given slug",
       "Format": "http",
       "OperationId": "v1-update-a-function",
       "Setup": null
     },
     {
-      "Order": 37,
+      "Order": 38,
       "Title": "Create a database branch",
       "Slug": "v1-create-a-branch",
       "Description": "Creates a database branch from the specified project.",
@@ -408,7 +419,7 @@
       "Setup": null
     },
     {
-      "Order": 38,
+      "Order": 39,
       "Title": "Merges a database branch",
       "Slug": "v1-merge-a-branch",
       "Description": "Merges the specified database branch",
@@ -419,7 +430,7 @@
       "Setup": null
     },
     {
-      "Order": 39,
+      "Order": 40,
       "Title": "Pushes a database branch",
       "Slug": "v1-push-a-branch",
       "Description": "Pushes the specified database branch",
@@ -430,7 +441,7 @@
       "Setup": null
     },
     {
-      "Order": 40,
+      "Order": 41,
       "Title": "Resets a database branch",
       "Slug": "v1-reset-a-branch",
       "Description": "Resets the specified database branch",
@@ -441,7 +452,7 @@
       "Setup": null
     },
     {
-      "Order": 41,
+      "Order": 42,
       "Title": "Update database branch config",
       "Slug": "v1-update-a-branch-config",
       "Description": "Updates the configuration of the specified database branch",
@@ -452,18 +463,18 @@
       "Setup": null
     },
     {
-      "Order": 42,
+      "Order": 43,
       "Title": "Update the status of an action run",
       "Slug": "v1-update-action-run-status",
       "Description": "Updates the status of an ongoing action run.",
       "Language": "http",
-      "Code": "### Update the status of an action run\n# @name v1-update-action-run-status\nPATCH {{host}}/v1/projects/{{ref}}/actions/{{run_id}}/status\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022clone\u0022: \u0022RUNNING\u0022,\n  \u0022configure\u0022: \u0022RUNNING\u0022,\n  \u0022migrate\u0022: \u0022RUNNING\u0022,\n  \u0022deploy\u0022: \u0022CREATED\u0022\n}\n\n## Responses\n# 200\n# Content-Type: application/json\n# 401\n# Description: Unauthorized\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded\n# 500\n# Description: Failed to update action run status",
+      "Code": "### Update the status of an action run\n# @name v1-update-action-run-status\nPATCH {{host}}/v1/projects/{{ref}}/actions/{{run_id}}/status\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022clone\u0022: \u0022RUNNING\u0022,\n  \u0022configure\u0022: \u0022RUNNING\u0022,\n  \u0022migrate\u0022: \u0022RUNNING\u0022,\n  \u0022deploy\u0022: \u0022CREATED\u0022,\n  \u0022api_errors\u0022: [\n    {\n      \u0022step\u0022: \u0022configure\u0022,\n      \u0022method\u0022: \u0022PUT\u0022,\n      \u0022path\u0022: \u0022/v1/projects/abcdefghijklmnopqrst/config/auth\u0022,\n      \u0022status_code\u0022: 503\n    }\n  ]\n}\n\n## Responses\n# 200\n# Content-Type: application/json\n# 401\n# Description: Unauthorized\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded\n# 500\n# Description: Failed to update action run status",
       "Format": "http",
       "OperationId": "v1-update-action-run-status",
       "Setup": null
     },
     {
-      "Order": 43,
+      "Order": 44,
       "Title": "Exchange auth code for user\u0027s access and refresh token",
       "Slug": "v1-exchange-oauth-token",
       "Description": "Supports \u0060authorization_code\u0060, \u0060refresh_token\u0060, and \u0060urn:ietf:params:oauth:grant-type:jwt-bearer\u0060 grant types. The \u0060jwt-bearer\u0060 grant type (IDJAG \u2014 identity-directed JWT assertion) is in beta and available on Team and Enterprise plans only.\n\nThis endpoint is currently in its **Beta** stage.",
@@ -474,7 +485,18 @@
       "Setup": null
     },
     {
-      "Order": 44,
+      "Order": 45,
+      "Title": "Exchange a workload token for a short-lived project JWT",
+      "Slug": "v1-exchange-project-token",
+      "Description": "RFC 8693 token exchange (\u0060urn:ietf:params:oauth:grant-type:token-exchange\u0060). Trades a Vercel Integrations OIDC token for a short-lived JWT signed with the project key, which project services such as Auth admin and Edge Functions accept. Needs no client credentials: the subject token is the credential. Use \u0060/v1/oauth/token\u0060 for Management API tokens.\n\nThis endpoint is currently in its **Beta** stage.",
+      "Language": "http",
+      "Code": "### Exchange a workload token for a short-lived project JWT\n# @name v1-exchange-project-token\nPOST {{host}}/v1/projects/{{ref}}/oauth/token\nAuthorization: Bearer {{token}}\nContent-Type: application/x-www-form-urlencoded\nAccept: application/json\n\ngrant_type=string\u0026subject_token=string\u0026subject_token_type=string\u0026requested_token_type=string\u0026audience=string\n\n## Responses\n# 200\n# Content-Type: application/json\n# 401\n# Description: Unauthorized\n# 403\n# Description: Forbidden action\n# 429\n# Description: Rate limit exceeded",
+      "Format": "http",
+      "OperationId": "v1-exchange-project-token",
+      "Setup": null
+    },
+    {
+      "Order": 46,
       "Title": "Revoke oauth app authorization and it\u0027s corresponding tokens",
       "Slug": "v1-revoke-token",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
@@ -485,7 +507,7 @@
       "Setup": "This example assumes \u0060using Supabase;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 45,
+      "Order": 47,
       "Title": "Create an organization",
       "Slug": "v1-create-an-organization",
       "Description": "Generated from OpenAPI examples.",
@@ -496,7 +518,7 @@
       "Setup": "This example assumes \u0060using Supabase;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 46,
+      "Order": 48,
       "Title": "Create a project",
       "Slug": "v1-create-a-project",
       "Description": "Generated from OpenAPI examples.",
@@ -507,7 +529,7 @@
       "Setup": "This example assumes \u0060using Supabase;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 47,
+      "Order": 49,
       "Title": "Remove network bans.",
       "Slug": "v1-delete-network-bans",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
@@ -518,7 +540,7 @@
       "Setup": null
     },
     {
-      "Order": 48,
+      "Order": 50,
       "Title": "Modify database disk",
       "Slug": "v1-modify-database-disk",
       "Description": "Generated from OpenAPI examples.",
@@ -529,7 +551,7 @@
       "Setup": null
     },
     {
-      "Order": 49,
+      "Order": 51,
       "Title": "Updates project\u0027s network restrictions by adding or removing CIDRs",
       "Slug": "v1-patch-network-restrictions",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Alpha** stage.",
@@ -540,7 +562,7 @@
       "Setup": null
     },
     {
-      "Order": 50,
+      "Order": 52,
       "Title": "Applies or rejects the change in review in a project\u0027s network restrictions",
       "Slug": "v1-review-network-restrictions",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Alpha** stage.",
@@ -551,7 +573,7 @@
       "Setup": null
     },
     {
-      "Order": 51,
+      "Order": 53,
       "Title": "Updates the given project",
       "Slug": "v1-update-a-project",
       "Description": "Generated from OpenAPI examples.",
@@ -562,7 +584,7 @@
       "Setup": null
     },
     {
-      "Order": 52,
+      "Order": 54,
       "Title": "Updates project\u0027s network restrictions",
       "Slug": "v1-update-network-restrictions",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
@@ -573,7 +595,7 @@
       "Setup": null
     },
     {
-      "Order": 53,
+      "Order": 55,
       "Title": "Upgrades the project\u0027s Postgres version",
       "Slug": "v1-upgrade-postgres-version",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
@@ -584,7 +606,7 @@
       "Setup": null
     },
     {
-      "Order": 54,
+      "Order": 56,
       "Title": "Updates realtime configuration",
       "Slug": "v1-update-realtime-config",
       "Description": "Generated from OpenAPI examples.",
@@ -595,7 +617,7 @@
       "Setup": null
     },
     {
-      "Order": 55,
+      "Order": 57,
       "Title": "Updates project\u0027s postgrest config",
       "Slug": "v1-update-postgrest-service-config",
       "Description": "Generated from OpenAPI examples.",
@@ -606,7 +628,7 @@
       "Setup": null
     },
     {
-      "Order": 56,
+      "Order": 58,
       "Title": "Bulk create secrets",
       "Slug": "v1-bulk-create-secrets",
       "Description": "Creates multiple secrets and adds them to the specified project.",
@@ -617,7 +639,7 @@
       "Setup": null
     },
     {
-      "Order": 57,
+      "Order": 59,
       "Title": "Bulk delete secrets",
       "Slug": "v1-bulk-delete-secrets",
       "Description": "Deletes all secrets with the given names from the specified project",
@@ -628,7 +650,7 @@
       "Setup": null
     },
     {
-      "Order": 58,
+      "Order": 60,
       "Title": "Creates a new API key for the project",
       "Slug": "v1-create-project-api-key",
       "Description": "Generated from OpenAPI examples.",
@@ -639,7 +661,7 @@
       "Setup": null
     },
     {
-      "Order": 59,
+      "Order": 61,
       "Title": "Gets project\u0027s pgsodium config",
       "Slug": "v1-get-pgsodium-config",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
@@ -650,7 +672,7 @@
       "Setup": null
     },
     {
-      "Order": 60,
+      "Order": 62,
       "Title": "Updates project\u0027s pgsodium config. Updating the root_key can cause all data encrypted with the older key to become inaccessible.",
       "Slug": "v1-update-pgsodium-config",
       "Description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
@@ -661,7 +683,7 @@
       "Setup": null
     },
     {
-      "Order": 61,
+      "Order": 63,
       "Title": "Updates an API key for the project",
       "Slug": "v1-update-project-api-key",
       "Description": "Generated from OpenAPI examples.",
@@ -672,7 +694,7 @@
       "Setup": null
     },
     {
-      "Order": 62,
+      "Order": 64,
       "Title": "Updates project\u0027s storage config",
       "Slug": "v1-update-storage-config",
       "Description": "Generated from OpenAPI examples.",

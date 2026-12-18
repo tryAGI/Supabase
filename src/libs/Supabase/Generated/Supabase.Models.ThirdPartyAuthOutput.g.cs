@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Supabase
@@ -35,9 +37,10 @@ namespace Supabase
         public string? JwksUrl { get; set; }
 
         /// <summary>
-        ///
+        /// Deprecated: has no effect. Signing keys are only resolved from `jwks_url` or `oidc_issuer_url`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("custom_jwks")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public object? CustomJwks { get; set; }
 
         /// <summary>
@@ -81,7 +84,6 @@ namespace Supabase
         /// <param name="updatedAt"></param>
         /// <param name="oidcIssuerUrl"></param>
         /// <param name="jwksUrl"></param>
-        /// <param name="customJwks"></param>
         /// <param name="resolvedJwks"></param>
         /// <param name="resolvedAt"></param>
 #if NET7_0_OR_GREATER
@@ -94,7 +96,6 @@ namespace Supabase
             string updatedAt,
             string? oidcIssuerUrl,
             string? jwksUrl,
-            object? customJwks,
             object? resolvedJwks,
             string? resolvedAt)
         {
@@ -102,7 +103,6 @@ namespace Supabase
             this.Type = type ?? throw new global::System.ArgumentNullException(nameof(type));
             this.OidcIssuerUrl = oidcIssuerUrl;
             this.JwksUrl = jwksUrl;
-            this.CustomJwks = customJwks;
             this.ResolvedJwks = resolvedJwks;
             this.InsertedAt = insertedAt ?? throw new global::System.ArgumentNullException(nameof(insertedAt));
             this.UpdatedAt = updatedAt ?? throw new global::System.ArgumentNullException(nameof(updatedAt));

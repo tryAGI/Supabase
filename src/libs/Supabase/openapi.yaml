@@ -72,7 +72,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -174,7 +174,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -266,7 +266,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -360,7 +360,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -454,7 +454,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -545,7 +545,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -629,7 +629,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -736,7 +736,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -865,7 +865,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -972,7 +972,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "platform-compute"
         ],
         "x-oauth-scope": "organizations:read",
         "x-scalar-stability": "experimental"
@@ -1210,6 +1210,14 @@
           },
           {
             "name": "target_flow",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "idp_hint",
             "required": false,
             "in": "query",
             "schema": {
@@ -1838,7 +1846,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -1917,7 +1925,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -2006,7 +2014,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -2085,7 +2093,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -2783,7 +2791,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -2873,7 +2881,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -2936,7 +2944,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -3014,7 +3022,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -3090,7 +3098,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -3165,7 +3173,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -3250,7 +3258,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -3325,7 +3333,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -3400,7 +3408,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -3414,7 +3422,6 @@
     },
     "/v1/projects/{ref}/jit-access": {
       "get": {
-        "description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
         "operationId": "v1-get-jit-access-config",
         "parameters": [
           {
@@ -3510,10 +3517,6 @@
           {
             "name": "OAuth scope: database:read",
             "position": "after"
-          },
-          {
-            "name": "Beta",
-            "position": "before"
           }
         ],
         "x-endpoint-owners": [
@@ -3525,11 +3528,9 @@
             "project_admin_read"
           ]
         ],
-        "x-oauth-scope": "database:read",
-        "x-scalar-stability": "experimental"
+        "x-oauth-scope": "database:read"
       },
       "put": {
-        "description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
         "operationId": "v1-update-jit-access-config",
         "parameters": [
           {
@@ -3635,10 +3636,6 @@
           {
             "name": "OAuth scope: database:write",
             "position": "after"
-          },
-          {
-            "name": "Beta",
-            "position": "before"
           }
         ],
         "x-endpoint-owners": [
@@ -3650,8 +3647,7 @@
             "project_admin_write"
           ]
         ],
-        "x-oauth-scope": "database:write",
-        "x-scalar-stability": "experimental"
+        "x-oauth-scope": "database:write"
       }
     },
     "/v1/projects/{ref}/network-bans/retrieve": {
@@ -3718,7 +3714,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-networking"
         ],
         "x-fga-permissions": [
           [
@@ -3793,7 +3789,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-networking"
         ],
         "x-fga-permissions": [
           [
@@ -3871,7 +3867,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-networking"
         ],
         "x-fga-permissions": [
           [
@@ -3945,7 +3941,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -4028,7 +4024,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -4113,7 +4109,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -4272,7 +4268,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -4354,7 +4350,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -4424,7 +4420,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "data-api"
         ],
         "x-fga-permissions": [
           [
@@ -4505,7 +4501,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "data-api"
         ],
         "x-fga-permissions": [
           [
@@ -4637,8 +4633,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra",
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -4999,7 +4994,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -5082,7 +5077,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -5163,7 +5158,8 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "control-plane",
+          "cli"
         ],
         "x-fga-permissions": [
           [
@@ -5255,7 +5251,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -5321,7 +5317,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -5425,7 +5421,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -5529,7 +5525,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -5615,7 +5611,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -5691,7 +5687,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -5776,7 +5772,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -5847,7 +5843,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra",
+          "managed-postgres",
           "support-tooling"
         ],
         "x-fga-permissions": [
@@ -5910,7 +5906,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra",
+          "managed-postgres",
           "support-tooling"
         ],
         "x-fga-permissions": [
@@ -6003,7 +5999,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -6076,7 +6072,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -6202,7 +6198,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -7199,7 +7195,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-compute",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -7258,7 +7254,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-compute",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -7325,7 +7321,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -7392,7 +7388,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -7451,7 +7447,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -7862,6 +7858,74 @@
         "x-internal": true
       }
     },
+    "/v1/projects/{ref}/oauth/token": {
+      "post": {
+        "description": "RFC 8693 token exchange (`urn:ietf:params:oauth:grant-type:token-exchange`). Trades a Vercel Integrations OIDC token for a short-lived JWT signed with the project key, which project services such as Auth admin and Edge Functions accept. Needs no client credentials: the subject token is the credential. Use `/v1/oauth/token` for Management API tokens.\n\nThis endpoint is currently in its **Beta** stage.",
+        "operationId": "v1-exchange-project-token",
+        "parameters": [
+          {
+            "name": "ref",
+            "required": true,
+            "in": "path",
+            "description": "Project ref",
+            "schema": {
+              "minLength": 20,
+              "maxLength": 20,
+              "pattern": "^[a-z]+$",
+              "example": "abcdefghijklmnopqrst",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectOAuthTokenBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectOAuthTokenResponse_Output"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden action"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        },
+        "summary": "Exchange a workload token for a short-lived project JWT",
+        "tags": [
+          "OAuth"
+        ],
+        "x-badges": [
+          {
+            "name": "Beta",
+            "position": "before"
+          }
+        ],
+        "x-endpoint-owners": [
+          "auth",
+          "control-plane"
+        ],
+        "x-internal": true,
+        "x-scalar-stability": "experimental"
+      }
+    },
     "/v1/projects/{ref}/advisors/performance": {
       "get": {
         "description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.",
@@ -8071,7 +8135,7 @@
     "/v1/projects/{ref}/analytics/endpoints/logs": {
       "get": {
         "deprecated": false,
-        "description": "Executes an SQL or LQL query on the project's unified logs stream.\n\nEither the `iso_timestamp_start` and `iso_timestamp_end` parameters must be provided.\nIf both are not provided, only the last 1 minute of logs will be queried.\nThe timestamp range must be no more than 24 hours and is rounded to the nearest minute. If the range is more than 24 hours, a validation error will be thrown.\n\nFilter by the `source` column to specify specific log sources, such as edge_logs, postgres_logs, etc.\n\nNote: SQL must be written in **ClickHouse SQL dialect**.\n",
+        "description": "Executes an SQL or LQL query on the project's unified logs stream.\n\n  Either the `iso_timestamp_start` and `iso_timestamp_end` parameters must be provided.\n  If both are not provided, only the last 1 minute of logs will be queried.\n  The timestamp range must be no more than 24 hours and is rounded to the nearest minute. If the range is more than 24 hours, a validation error will be thrown.\n\n  Filter by the `source` column to specify specific log sources, such as edge_logs, postgres_logs, etc.\n\n  Note: SQL must be written in **ClickHouse SQL dialect**.\n",
         "operationId": "v1-get-project-logs",
         "parameters": [
           {
@@ -8098,6 +8162,16 @@
             }
           },
           {
+            "name": "lql",
+            "required": false,
+            "in": "query",
+            "description": "Custom LQL query to execute on the logs. See [querying logs](https://supabase.com/docs/guides/monitoring-and-debugging/logs#querying-with-the-logs-explorer) for more details.",
+            "schema": {
+              "example": "s:event_message",
+              "type": "string"
+            }
+          },
+          {
             "name": "iso_timestamp_start",
             "required": false,
             "in": "query",
@@ -8120,6 +8194,84 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsResponse_Output"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "402": {
+            "description": "Usage exceeded. Enable additional usage to continue querying"
+          },
+          "403": {
+            "description": "Forbidden action"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Gets all project's logs in a single log stream",
+        "tags": [
+          "Analytics"
+        ],
+        "x-badges": [
+          {
+            "name": "OAuth scope: analytics:read",
+            "position": "after"
+          }
+        ],
+        "x-endpoint-owners": [
+          "observability"
+        ],
+        "x-fga-permissions": [
+          [
+            "analytics_logs_read"
+          ]
+        ],
+        "x-oauth-scope": "analytics:read"
+      },
+      "post": {
+        "deprecated": false,
+        "description": "Executes an SQL or LQL query on the project's unified logs stream.\n\n  Either the `iso_timestamp_start` and `iso_timestamp_end` parameters must be provided.\n  If both are not provided, only the last 1 minute of logs will be queried.\n  The timestamp range must be no more than 24 hours and is rounded to the nearest minute. If the range is more than 24 hours, a validation error will be thrown.\n\n  Filter by the `source` column to specify specific log sources, such as edge_logs, postgres_logs, etc.\n\n  Note: SQL must be written in **ClickHouse SQL dialect**.\n",
+        "operationId": "v1-post-project-logs",
+        "parameters": [
+          {
+            "name": "ref",
+            "required": true,
+            "in": "path",
+            "description": "Project ref",
+            "schema": {
+              "minLength": 20,
+              "maxLength": 20,
+              "pattern": "^[a-z]+$",
+              "example": "abcdefghijklmnopqrst",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/V1PostProjectLogsBody"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "",
@@ -8395,9 +8547,9 @@
         ]
       }
     },
-    "/v1/projects/{ref}/analytics/endpoints/metrics": {
+    "/v1/projects/{ref}/analytics/metrics": {
       "get": {
-        "description": "Prometheus scrape endpoint. Returns metrics of a customer project in the Prometheus open exposition format.",
+        "description": "This Prometheus scrape endpoint returns the metrics of a project in the Prometheus or OpenMetrics text format. It accepts a Management API access token.\n\nUse a scoped access token with **Logs** set to **Read only**. By default, this endpoint accepts up to 10 requests per minute for each user and project. All the scrape jobs that use your tokens for the same project share this limit, so keep the scrapes of one project at 10 requests per minute or fewer.\n\nWithout `instance_id`, the response contains the metrics of the primary database. Set `instance_id` to the project ref for the primary database, or to the identifier of an active read replica of the project. Any other value returns a 404.\n\nThe endpoint returns the full set of metrics on each request, so scrape once per minute.\n\nExample Prometheus scrape configuration:\n\n```yaml\nscrape_configs:\n  - job_name: supabase\n    scrape_interval: 60s\n    scrape_timeout: 15s\n    scheme: https\n    metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/metrics\n    authorization:\n      type: Bearer\n      credentials: 'YOUR_ACCESS_TOKEN'\n    static_configs:\n      - targets: ['api.supabase.com:443']\n  # To scrape a read replica, uncomment this job:\n  # - job_name: supabase-read-replica\n  #   scrape_interval: 60s\n  #   scrape_timeout: 15s\n  #   scheme: https\n  #   metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/metrics\n  #   params:\n  #     instance_id: ['YOUR_READ_REPLICA_ID']\n  #   authorization:\n  #     type: Bearer\n  #     credentials: 'YOUR_ACCESS_TOKEN'\n  #   static_configs:\n  #     - targets: ['api.supabase.com:443']\n```\n\nReplace `YOUR_PROJECT_REF` with your project ref, and `YOUR_ACCESS_TOKEN` with your token.\n\nThe request to the project times out after 10 seconds, so set `scrape_timeout` to more than 10 seconds.\n\nTo scrape a read replica, uncomment the `supabase-read-replica` job and replace `YOUR_READ_REPLICA_ID` with the identifier of the read replica. The job sends it as the `instance_id` query parameter.\n\nFor setup guides and dashboards, see the [Metrics API documentation](https://supabase.com/docs/guides/observability/metrics).",
         "operationId": "v1-scrape-project-metrics",
         "parameters": [
           {
@@ -8410,6 +8562,15 @@
               "maxLength": 20,
               "pattern": "^[a-z]+$",
               "example": "abcdefghijklmnopqrst",
+              "type": "string"
+            }
+          },
+          {
+            "name": "instance_id",
+            "required": false,
+            "in": "query",
+            "description": "Identifier of the instance to scrape, either the project ref/primary database identifier or a read replica identifier. Defaults to the project ref.",
+            "schema": {
               "type": "string"
             }
           }
@@ -8439,6 +8600,9 @@
           "403": {
             "description": "Forbidden action"
           },
+          "404": {
+            "description": "`instance_id` is not the project ref or an active read replica of the project"
+          },
           "429": {
             "description": "Rate limit exceeded"
           },
@@ -8452,6 +8616,96 @@
           }
         ],
         "summary": "Scrape a project's metrics",
+        "tags": [
+          "Analytics"
+        ],
+        "x-badges": [
+          {
+            "name": "OAuth scope: analytics:read",
+            "position": "after"
+          }
+        ],
+        "x-endpoint-owners": [
+          "observability"
+        ],
+        "x-fga-permissions": [
+          [
+            "analytics_logs_read"
+          ]
+        ],
+        "x-oauth-scope": "analytics:read"
+      }
+    },
+    "/v1/projects/{ref}/analytics/endpoints/metrics": {
+      "get": {
+        "deprecated": true,
+        "description": "This path is deprecated. Use `GET /v1/projects/{ref}/analytics/metrics` instead. Both paths return the same response and share one rate limit.",
+        "operationId": "v1-scrape-project-metrics-legacy",
+        "parameters": [
+          {
+            "name": "ref",
+            "required": true,
+            "in": "path",
+            "description": "Project ref",
+            "schema": {
+              "minLength": 20,
+              "maxLength": 20,
+              "pattern": "^[a-z]+$",
+              "example": "abcdefghijklmnopqrst",
+              "type": "string"
+            }
+          },
+          {
+            "name": "instance_id",
+            "required": false,
+            "in": "query",
+            "description": "Identifier of the instance to scrape, either the project ref/primary database identifier or a read replica identifier. Defaults to the project ref.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Prometheus / OpenMetrics text exposition",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/openmetrics-text": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Project must be active and healthy, or metrics are not available for this project"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden action"
+          },
+          "404": {
+            "description": "`instance_id` is not the project ref or an active read replica of the project"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Failed to fetch project's metrics"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Scrape a project's metrics (deprecated path)",
         "tags": [
           "Analytics"
         ],
@@ -8545,7 +8799,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "cli"
         ],
         "x-fga-permissions": [
           [
@@ -8617,7 +8871,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "cli"
         ],
         "x-fga-permissions": [
           [
@@ -8686,7 +8940,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -8764,7 +9018,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -8842,7 +9096,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -8912,7 +9166,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -8990,7 +9244,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -9069,7 +9323,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -9292,8 +9546,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "control-plane",
-          "infra"
+          "control-plane"
         ],
         "x-fga-permissions": [
           [
@@ -9440,7 +9693,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -10214,6 +10467,15 @@
             }
           },
           {
+            "name": "source_sha256",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "44c691990518d25498f0fd80cf6631ecf2b58eb9c5eb2a087dd1688f2904dac7",
+              "type": "string"
+            }
+          },
+          {
             "name": "ezbr_sha256",
             "required": false,
             "in": "query",
@@ -10299,7 +10561,7 @@
         "x-oauth-scope": "edge_functions:write"
       },
       "put": {
-        "description": "Bulk update functions. It will create a new function or replace existing. The operation is idempotent. NOTE: You will need to manually bump the version. If you set a version that wasn't deployed, your function can fail with a `NOT_FOUND_FUNCTION_BLOB` error. See the [error codes](https://supabase.com/docs/guides/functions/error-codes#notfoundfunctionblob) for details.",
+        "description": "Bulk update functions. It will create a new function or replace existing. The operation is idempotent. NOTE: You will need to manually bump the version.",
         "operationId": "v1-bulk-update-functions",
         "parameters": [
           {
@@ -10384,6 +10646,66 @@
           ]
         ],
         "x-oauth-scope": "edge_functions:write"
+      },
+      "delete": {
+        "operationId": "v1-delete-all-functions",
+        "parameters": [
+          {
+            "name": "ref",
+            "required": true,
+            "in": "path",
+            "description": "Project ref",
+            "schema": {
+              "minLength": 20,
+              "maxLength": 20,
+              "pattern": "^[a-z]+$",
+              "example": "abcdefghijklmnopqrst",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden action"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Failed to delete project's functions"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Deletes all Edge Functions from a project",
+        "tags": [
+          "Edge Functions"
+        ],
+        "x-badges": [
+          {
+            "name": "OAuth scope: edge_functions:write",
+            "position": "after"
+          }
+        ],
+        "x-endpoint-owners": [
+          "support-tooling",
+          "functions"
+        ],
+        "x-fga-permissions": [
+          [
+            "edge_functions_write"
+          ]
+        ],
+        "x-oauth-scope": "edge_functions:write"
       }
     },
     "/v1/projects/{ref}/functions/deploy": {
@@ -10418,7 +10740,16 @@
             "name": "bundleOnly",
             "required": false,
             "in": "query",
-            "description": "When set to true, a new deployment is prepared but not made live. To make it live, call Bulk update functions with the returned version.",
+            "schema": {
+              "example": false,
+              "type": "string"
+            }
+          },
+          {
+            "name": "forceBundle",
+            "required": false,
+            "in": "query",
+            "description": "forces bundle generation regardless of source changes\n\nTruthy values: `true`, `1`, `yes`, `on`, `y`, `enabled`\n\nFalsy values: `false`, `0`, `no`, `off`, `n`, `disabled`",
             "schema": {
               "example": false,
               "type": "string"
@@ -10654,6 +10985,15 @@
             "in": "query",
             "schema": {
               "example": "import_map.json",
+              "type": "string"
+            }
+          },
+          {
+            "name": "source_sha256",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "44c691990518d25498f0fd80cf6631ecf2b58eb9c5eb2a087dd1688f2904dac7",
               "type": "string"
             }
           },
@@ -11007,7 +11347,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -11080,7 +11420,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -11142,7 +11482,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -11204,7 +11544,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -11399,7 +11739,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "managed-postgres",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -11471,7 +11811,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -11547,7 +11887,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -11615,7 +11955,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "managed-postgres",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -11692,7 +12032,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "managed-postgres",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -11769,7 +12109,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "managed-postgres",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -11993,6 +12333,16 @@
           "401": {
             "description": "Unauthorized"
           },
+          "402": {
+            "description": "This feature requires the Pro, Team, or Enterprise organization plan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanGateErrorBody"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Forbidden action"
           },
@@ -12012,10 +12362,19 @@
         "tags": [
           "Auth"
         ],
+        "x-allowed-plans": [
+          "Pro",
+          "Team",
+          "Enterprise"
+        ],
         "x-badges": [
           {
             "name": "OAuth scope: auth:write",
             "position": "after"
+          },
+          {
+            "name": "Only available on Pro, Team, Enterprise",
+            "position": "before"
           }
         ],
         "x-endpoint-owners": [
@@ -12225,6 +12584,16 @@
           "401": {
             "description": "Unauthorized"
           },
+          "402": {
+            "description": "This feature requires the Pro, Team, or Enterprise organization plan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanGateErrorBody"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Forbidden action"
           },
@@ -12244,10 +12613,19 @@
         "tags": [
           "Auth"
         ],
+        "x-allowed-plans": [
+          "Pro",
+          "Team",
+          "Enterprise"
+        ],
         "x-badges": [
           {
             "name": "OAuth scope: auth:write",
             "position": "after"
+          },
+          {
+            "name": "Only available on Pro, Team, Enterprise",
+            "position": "before"
           }
         ],
         "x-endpoint-owners": [
@@ -12396,7 +12774,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -12438,6 +12816,16 @@
           "201": {
             "description": ""
           },
+          "400": {
+            "description": "The project does not have the PITR add-on, or the request cannot be fulfilled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanGateErrorBody"
+                }
+              }
+            }
+          },
           "401": {
             "description": "Unauthorized"
           },
@@ -12464,7 +12852,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -12539,7 +12927,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -12615,7 +13003,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -12684,7 +13072,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -12773,7 +13161,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -12873,7 +13261,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -12941,7 +13329,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -13490,6 +13878,8 @@
               "auth:write": "Write access to auth",
               "database:read": "Read access to database",
               "database:write": "Write access to database",
+              "database_token_access:read": "Read access to database token access",
+              "database_token_access:write": "Write access to database token access",
               "domains:read": "Read access to domains",
               "domains:write": "Write access to domains",
               "edge_functions:read": "Read access to edge functions",
@@ -13546,7 +13936,8 @@
               "RESTARTING",
               "PAUSE_FAILED",
               "RESIZING",
-              "PROMOTING"
+              "PROMOTING",
+              "RIGHTSIZING"
             ]
           },
           "db_host": {
@@ -13718,7 +14109,8 @@
               "RESTARTING",
               "PAUSE_FAILED",
               "RESIZING",
-              "PROMOTING"
+              "PROMOTING",
+              "RIGHTSIZING"
             ]
           }
         },
@@ -13758,7 +14150,7 @@
                 "description": "Entitlement feature key that failed the check"
               },
               "upgrade_url": {
-                "description": "Billing page URL for the organization, present when the org is resolvable",
+                "description": "Dashboard URL where the feature can be unlocked: the organization billing page, or the project add-ons page when a per-project add-on is missing. Present when the organization or project is resolvable",
                 "type": "string"
               }
             },
@@ -13886,7 +14278,8 @@
               "RESTARTING",
               "PAUSE_FAILED",
               "RESIZING",
-              "PROMOTING"
+              "PROMOTING",
+              "RIGHTSIZING"
             ]
           },
           "database": {
@@ -14100,6 +14493,45 @@
           "high_availability": {
             "description": "[Experimental] Whether to enable high availability for the project.",
             "type": "boolean"
+          },
+          "db_sql": {
+            "description": "Initial SQL to run on the database. Limited to 1024 characters (1 KiB). For complex database changes, please use migrations https://supabase.com/docs/guides/deployment/database-migrations",
+            "type": "string",
+            "maxLength": 1024
+          },
+          "auth_site_url": {
+            "description": "URL of the authentication site.",
+            "type": "string",
+            "format": "uri"
+          },
+          "data_api_exposed_schemas": {
+            "description": "Schemas exposed by the data API.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "data_api_use_api_schema": {
+            "description": "Whether to use the API schema for the data API.",
+            "type": "boolean"
+          },
+          "data_api_revoke_default_privileges": {
+            "description": "Force revoke default privileges for the data API. This flag will be ignored if the organization enforces `true` by default, and cannot be overridden.",
+            "type": "boolean"
+          },
+          "github_installation_id": {
+            "description": "GitHub installation ID for linkage. Must first grant access to the repository on the Dashboard.",
+            "type": "integer",
+            "exclusiveMinimum": true,
+            "maximum": 9007199254740991,
+            "minimum": 0
+          },
+          "github_repository_id": {
+            "description": "GitHub repository ID for linkage. Must first grant access to the repository on the Dashboard.",
+            "type": "integer",
+            "exclusiveMinimum": true,
+            "maximum": 9007199254740991,
+            "minimum": 0
           }
         },
         "required": [
@@ -14172,7 +14604,8 @@
               "RESTARTING",
               "PAUSE_FAILED",
               "RESIZING",
-              "PROMOTING"
+              "PROMOTING",
+              "RIGHTSIZING"
             ]
           }
         },
@@ -14262,7 +14695,8 @@
                       "enum": [
                         "AWS",
                         "AWS_K8S",
-                        "AWS_NIMBUS"
+                        "AWS_NIMBUS",
+                        "AWS_SPARK"
                       ]
                     },
                     "status": {
@@ -14362,7 +14796,8 @@
                       "enum": [
                         "AWS",
                         "AWS_K8S",
-                        "AWS_NIMBUS"
+                        "AWS_NIMBUS",
+                        "AWS_SPARK"
                       ]
                     },
                     "status": {
@@ -14792,7 +15227,8 @@
             "type": "string"
           },
           "primary_email": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "username": {
             "type": "string"
@@ -14969,6 +15405,43 @@
           "updated_at"
         ]
       },
+      "ActionRunApiError": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "type": "string",
+            "enum": [
+              "clone",
+              "pull",
+              "health",
+              "configure",
+              "migrate",
+              "seed",
+              "deploy"
+            ]
+          },
+          "method": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "status_code": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 599,
+            "description": "HTTP status code of the response, or 0 if the request timed out"
+          }
+        },
+        "required": [
+          "step",
+          "method",
+          "path",
+          "status_code"
+        ]
+      },
       "UpdateRunStatusBody": {
         "type": "object",
         "properties": {
@@ -15055,13 +15528,29 @@
               "RESTARTING",
               "RUNNING"
             ]
+          },
+          "api_errors": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActionRunApiError"
+            },
+            "description": "Management API errors of the run so far. For each step whose status is in the request, these replace its stored errors, or clear them if none are listed. Errors of a step without a status in the request are ignored."
           }
         },
         "example": {
           "clone": "RUNNING",
           "configure": "RUNNING",
           "migrate": "RUNNING",
-          "deploy": "CREATED"
+          "deploy": "CREATED",
+          "api_errors": [
+            {
+              "step": "configure",
+              "method": "PUT",
+              "path": "/v1/projects/abcdefghijklmnopqrst/config/auth",
+              "status_code": 503
+            }
+          ]
         }
       },
       "UpdateRunStatusResponse_Output": {
@@ -16610,6 +17099,36 @@
                       "type": "string",
                       "enum": [
                         "table_using_reg_type"
+                      ]
+                    },
+                    "schema_name": {
+                      "type": "string"
+                    },
+                    "table_name": {
+                      "type": "string"
+                    },
+                    "column_name": {
+                      "type": "string"
+                    },
+                    "type_name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "schema_name",
+                    "table_name",
+                    "column_name",
+                    "type_name"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "table_using_aclitem_type"
                       ]
                     },
                     "schema_name": {
@@ -19733,7 +20252,10 @@
           "jwks_url": {
             "type": "string"
           },
-          "custom_jwks": {}
+          "custom_jwks": {
+            "deprecated": true,
+            "description": "Deprecated: has no effect. Signing keys are only resolved from `jwks_url` or `oidc_issuer_url`."
+          }
         },
         "example": {
           "oidc_issuer_url": "https://login.acme.com",
@@ -19760,6 +20282,8 @@
             "nullable": true
           },
           "custom_jwks": {
+            "deprecated": true,
+            "description": "Deprecated: has no effect. Signing keys are only resolved from `jwks_url` or `oidc_issuer_url`.",
             "nullable": true
           },
           "resolved_jwks": {
@@ -20257,6 +20781,68 @@
           "created_by"
         ]
       },
+      "ProjectOAuthTokenBody": {
+        "type": "object",
+        "properties": {
+          "grant_type": {
+            "description": "Must be urn:ietf:params:oauth:grant-type:token-exchange.",
+            "type": "string"
+          },
+          "subject_token": {
+            "description": "Token to exchange. Beta - accepts Vercel Integrations OIDC tokens.",
+            "type": "string"
+          },
+          "subject_token_type": {
+            "description": "Accepted values depend on the issuer. Vercel Integrations uses urn:ietf:params:oauth:token-type:jwt.",
+            "type": "string"
+          },
+          "requested_token_type": {
+            "description": "Only urn:ietf:params:oauth:token-type:access_token is supported.",
+            "type": "string"
+          },
+          "audience": {
+            "description": "When given, must equal the project ref in the path.",
+            "type": "string"
+          }
+        },
+        "example": {
+          "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
+          "subject_token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.example.signature",
+          "subject_token_type": "urn:ietf:params:oauth:token-type:jwt"
+        }
+      },
+      "ProjectOAuthTokenResponse_Output": {
+        "type": "object",
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "description": "JWT signed with the project key."
+          },
+          "issued_token_type": {
+            "type": "string",
+            "enum": [
+              "urn:ietf:params:oauth:token-type:access_token"
+            ]
+          },
+          "token_type": {
+            "type": "string",
+            "enum": [
+              "Bearer"
+            ]
+          },
+          "expires_in": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "access_token",
+          "issued_token_type",
+          "token_type",
+          "expires_in"
+        ]
+      },
       "V1ProjectAdvisorsResponse_Output": {
         "type": "object",
         "properties": {
@@ -20483,6 +21069,40 @@
             ]
           }
         }
+      },
+      "V1PostProjectLogsBody": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "example": "select event_message from edge_logs limit 10",
+            "description": "Custom SQL query to execute on the logs. See [querying logs](https://supabase.com/docs/guides/monitoring-and-debugging/logs#querying-with-the-logs-explorer) for more details.",
+            "type": "string"
+          },
+          "lql": {
+            "example": "s:event_message",
+            "description": "Custom LQL query to execute on the logs. See [querying logs](https://supabase.com/docs/guides/monitoring-and-debugging/logs#querying-with-the-logs-explorer) for more details.",
+            "type": "string"
+          },
+          "iso_timestamp_start": {
+            "example": "2025-03-01T00:00:00Z",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "iso_timestamp_end": {
+            "example": "2025-03-01T23:59:59Z",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          }
+        },
+        "description": "Request body for searching project logs with POST body",
+        "example": {
+          "sql": "select event_message from edge_logs limit 10",
+          "iso_timestamp_start": "2025-03-01T00:00:00Z",
+          "iso_timestamp_end": "2025-03-01T23:59:59Z"
+        },
+        "additionalProperties": false
       },
       "V1GetUsageApiCountResponse_Output": {
         "type": "object",
@@ -20828,6 +21448,11 @@
           },
           "read_only": {
             "type": "boolean"
+          },
+          "disable_statement_timeout": {
+            "default": true,
+            "description": "Disable statement timeout for the query. Role-based or global timeout \n        still apply https://supabase.com/docs/guides/database/postgres/timeouts",
+            "type": "boolean"
           }
         },
         "required": [
@@ -20835,7 +21460,8 @@
         ],
         "example": {
           "query": "select * from pg_stat_activity limit 1;",
-          "read_only": true
+          "read_only": true,
+          "disable_statement_timeout": false
         }
       },
       "V1ReadOnlyQueryBody": {
@@ -20848,13 +21474,19 @@
           "parameters": {
             "type": "array",
             "items": {}
+          },
+          "disable_statement_timeout": {
+            "default": true,
+            "description": "Disable statement timeout for the query. Role-based or global timeout \n        still apply https://supabase.com/docs/guides/database/postgres/timeouts",
+            "type": "boolean"
           }
         },
         "required": [
           "query"
         ],
         "example": {
-          "query": "select * from pg_stat_activity limit 1;"
+          "query": "select * from pg_stat_activity limit 1;",
+          "disable_statement_timeout": false
         }
       },
       "GetProjectDbMetadataResponse_Output": {
@@ -21604,6 +22236,9 @@
           },
           "ezbr_sha256": {
             "type": "string"
+          },
+          "source_sha256": {
+            "type": "string"
           }
         },
         "required": [
@@ -21670,7 +22305,6 @@
             },
             "version": {
               "type": "integer",
-              "description": "The version to set for the function. It must match a version that has been deployed.",
               "minimum": -9007199254740991,
               "maximum": 9007199254740991
             },
@@ -21771,6 +22405,9 @@
                   "type": "string"
                 },
                 "ezbr_sha256": {
+                  "type": "string"
+                },
+                "source_sha256": {
                   "type": "string"
                 }
               },
@@ -21893,6 +22530,9 @@
           },
           "ezbr_sha256": {
             "type": "string"
+          },
+          "source_sha256": {
+            "type": "string"
           }
         },
         "required": [
@@ -21953,6 +22593,9 @@
             "type": "string"
           },
           "ezbr_sha256": {
+            "type": "string"
+          },
+          "source_sha256": {
             "type": "string"
           }
         },
@@ -23303,6 +23946,10 @@
               "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
               "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
             ]
+          },
+          "dedicated_scope": {
+            "description": "When `true`, the provider's SAML ACS URL and entity ID are scoped to its own provider ID instead of the ones shared by all SAML providers in the project. The same signing key is still used. This cannot be changed once the provider is created.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -23333,6 +23980,29 @@
         "type": "object",
         "properties": {
           "id": {
+            "type": "string"
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "created_at": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
             "type": "string"
           },
           "saml": {
@@ -23400,34 +24070,15 @@
                   "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
                   "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
                 ]
+              },
+              "dedicated_scope": {
+                "type": "boolean",
+                "nullable": true
               }
             },
             "required": [
               "entity_id"
             ]
-          },
-          "domains": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "domain": {
-                  "type": "string"
-                },
-                "created_at": {
-                  "type": "string"
-                },
-                "updated_at": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "created_at": {
-            "type": "string"
-          },
-          "updated_at": {
-            "type": "string"
           }
         },
         "required": [
@@ -23443,6 +24094,29 @@
               "type": "object",
               "properties": {
                 "id": {
+                  "type": "string"
+                },
+                "domains": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "domain": {
+                        "type": "string"
+                      },
+                      "created_at": {
+                        "type": "string"
+                      },
+                      "updated_at": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "created_at": {
+                  "type": "string"
+                },
+                "updated_at": {
                   "type": "string"
                 },
                 "saml": {
@@ -23510,34 +24184,15 @@
                         "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
                         "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
                       ]
+                    },
+                    "dedicated_scope": {
+                      "type": "boolean",
+                      "nullable": true
                     }
                   },
                   "required": [
                     "entity_id"
                   ]
-                },
-                "domains": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "domain": {
-                        "type": "string"
-                      },
-                      "created_at": {
-                        "type": "string"
-                      },
-                      "updated_at": {
-                        "type": "string"
-                      }
-                    }
-                  }
-                },
-                "created_at": {
-                  "type": "string"
-                },
-                "updated_at": {
-                  "type": "string"
                 }
               },
               "required": [
@@ -23554,6 +24209,29 @@
         "type": "object",
         "properties": {
           "id": {
+            "type": "string"
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "created_at": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
             "type": "string"
           },
           "saml": {
@@ -23621,34 +24299,15 @@
                   "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
                   "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
                 ]
+              },
+              "dedicated_scope": {
+                "type": "boolean",
+                "nullable": true
               }
             },
             "required": [
               "entity_id"
             ]
-          },
-          "domains": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "domain": {
-                  "type": "string"
-                },
-                "created_at": {
-                  "type": "string"
-                },
-                "updated_at": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "created_at": {
-            "type": "string"
-          },
-          "updated_at": {
-            "type": "string"
           }
         },
         "required": [
@@ -23739,6 +24398,29 @@
           "id": {
             "type": "string"
           },
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "created_at": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
           "saml": {
             "type": "object",
             "properties": {
@@ -23809,29 +24491,6 @@
             "required": [
               "entity_id"
             ]
-          },
-          "domains": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "domain": {
-                  "type": "string"
-                },
-                "created_at": {
-                  "type": "string"
-                },
-                "updated_at": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "created_at": {
-            "type": "string"
-          },
-          "updated_at": {
-            "type": "string"
           }
         },
         "required": [
@@ -23844,6 +24503,29 @@
           "id": {
             "type": "string"
           },
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "created_at": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
           "saml": {
             "type": "object",
             "properties": {
@@ -23909,34 +24591,15 @@
                   "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
                   "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
                 ]
+              },
+              "dedicated_scope": {
+                "type": "boolean",
+                "nullable": true
               }
             },
             "required": [
               "entity_id"
             ]
-          },
-          "domains": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "domain": {
-                  "type": "string"
-                },
-                "created_at": {
-                  "type": "string"
-                },
-                "updated_at": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "created_at": {
-            "type": "string"
-          },
-          "updated_at": {
-            "type": "string"
           }
         },
         "required": [
@@ -24591,7 +25254,8 @@
                     "RESTARTING",
                     "PAUSE_FAILED",
                     "RESIZING",
-                    "PROMOTING"
+                    "PROMOTING",
+                    "RIGHTSIZING"
                   ]
                 },
                 "inserted_at": {
@@ -24605,6 +25269,7 @@
                       "infra_compute_size": {
                         "type": "string",
                         "enum": [
+                          "spark",
                           "pico",
                           "nano",
                           "micro",

@@ -4,7 +4,7 @@
 namespace Supabase
 {
     /// <summary>
-    /// Example: {"clone":"RUNNING","configure":"RUNNING","migrate":"RUNNING","deploy":"CREATED"}
+    /// Example: {"clone":"RUNNING","configure":"RUNNING","migrate":"RUNNING","deploy":"CREATED","api_errors":[{"step":"configure","method":"PUT","path":"/v1/projects/abcdefghijklmnopqrst/config/auth","status_code":503}]}
     /// </summary>
     public sealed partial class UpdateRunStatusBody
     {
@@ -58,6 +58,12 @@ namespace Supabase
         public global::Supabase.UpdateRunStatusBodyDeploy? Deploy { get; set; }
 
         /// <summary>
+        /// Management API errors of the run so far. For each step whose status is in the request, these replace its stored errors, or clear them if none are listed. Errors of a step without a status in the request are ignored.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("api_errors")]
+        public global::System.Collections.Generic.IList<global::Supabase.ActionRunApiError>? ApiErrors { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -73,6 +79,9 @@ namespace Supabase
         /// <param name="migrate"></param>
         /// <param name="seed"></param>
         /// <param name="deploy"></param>
+        /// <param name="apiErrors">
+        /// Management API errors of the run so far. For each step whose status is in the request, these replace its stored errors, or clear them if none are listed. Errors of a step without a status in the request are ignored.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -83,7 +92,8 @@ namespace Supabase
             global::Supabase.UpdateRunStatusBodyConfigure? configure,
             global::Supabase.UpdateRunStatusBodyMigrate? migrate,
             global::Supabase.UpdateRunStatusBodySeed? seed,
-            global::Supabase.UpdateRunStatusBodyDeploy? deploy)
+            global::Supabase.UpdateRunStatusBodyDeploy? deploy,
+            global::System.Collections.Generic.IList<global::Supabase.ActionRunApiError>? apiErrors)
         {
             this.Clone = clone;
             this.Pull = pull;
@@ -92,6 +102,7 @@ namespace Supabase
             this.Migrate = migrate;
             this.Seed = seed;
             this.Deploy = deploy;
+            this.ApiErrors = apiErrors;
         }
 
         /// <summary>
