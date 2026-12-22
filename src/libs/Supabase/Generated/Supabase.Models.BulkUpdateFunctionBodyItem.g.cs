@@ -81,6 +81,12 @@ namespace Supabase
         public string? EzbrSha256 { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("source_sha256")]
+        public string? SourceSha256 { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -100,6 +106,7 @@ namespace Supabase
         /// <param name="entrypointPath"></param>
         /// <param name="importMapPath"></param>
         /// <param name="ezbrSha256"></param>
+        /// <param name="sourceSha256"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -114,7 +121,8 @@ namespace Supabase
             bool? importMap,
             string? entrypointPath,
             string? importMapPath,
-            string? ezbrSha256)
+            string? ezbrSha256,
+            string? sourceSha256)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Slug = slug ?? throw new global::System.ArgumentNullException(nameof(slug));
@@ -127,6 +135,7 @@ namespace Supabase
             this.EntrypointPath = entrypointPath;
             this.ImportMapPath = importMapPath;
             this.EzbrSha256 = ezbrSha256;
+            this.SourceSha256 = sourceSha256;
         }
 
         /// <summary>
