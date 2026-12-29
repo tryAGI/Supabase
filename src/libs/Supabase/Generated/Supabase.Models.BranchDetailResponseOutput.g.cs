@@ -16,6 +16,13 @@ namespace Supabase
         public required string Ref { get; set; }
 
         /// <summary>
+        /// Region of the branch database.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("region")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string Region { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("postgres_version")]
@@ -86,6 +93,9 @@ namespace Supabase
         /// Initializes a new instance of the <see cref="BranchDetailResponseOutput" /> class.
         /// </summary>
         /// <param name="ref"></param>
+        /// <param name="region">
+        /// Region of the branch database.
+        /// </param>
         /// <param name="postgresVersion"></param>
         /// <param name="postgresEngine"></param>
         /// <param name="releaseChannel"></param>
@@ -100,6 +110,7 @@ namespace Supabase
 #endif
         public BranchDetailResponseOutput(
             string @ref,
+            string region,
             string postgresVersion,
             string postgresEngine,
             string releaseChannel,
@@ -111,6 +122,7 @@ namespace Supabase
             string? jwtSecret)
         {
             this.Ref = @ref ?? throw new global::System.ArgumentNullException(nameof(@ref));
+            this.Region = region ?? throw new global::System.ArgumentNullException(nameof(region));
             this.PostgresVersion = postgresVersion ?? throw new global::System.ArgumentNullException(nameof(postgresVersion));
             this.PostgresEngine = postgresEngine ?? throw new global::System.ArgumentNullException(nameof(postgresEngine));
             this.ReleaseChannel = releaseChannel ?? throw new global::System.ArgumentNullException(nameof(releaseChannel));

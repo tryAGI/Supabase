@@ -58,8 +58,8 @@ namespace Supabase
             global::Supabase.V1AuthorizeUserCodeChallengeMethod? codeChallengeMethod = default,
             string? organizationSlug = default,
             string? projectRef = default,
-            string? targetFlow = default,
-            string? idpHint = default,
+            global::Supabase.V1AuthorizeUserTargetFlow? targetFlow = default,
+            global::Supabase.V1AuthorizeUserIdpHint? idpHint = default,
             string? resource = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -117,8 +117,8 @@ namespace Supabase
             global::Supabase.V1AuthorizeUserCodeChallengeMethod? codeChallengeMethod = default,
             string? organizationSlug = default,
             string? projectRef = default,
-            string? targetFlow = default,
-            string? idpHint = default,
+            global::Supabase.V1AuthorizeUserTargetFlow? targetFlow = default,
+            global::Supabase.V1AuthorizeUserIdpHint? idpHint = default,
             string? resource = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);

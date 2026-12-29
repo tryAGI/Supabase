@@ -37,8 +37,8 @@ namespace Supabase
             ref global::Supabase.V1AuthorizeUserCodeChallengeMethod? codeChallengeMethod,
             ref string? organizationSlug,
             ref string? projectRef,
-            ref string? targetFlow,
-            ref string? idpHint,
+            ref global::Supabase.V1AuthorizeUserTargetFlow? targetFlow,
+            ref global::Supabase.V1AuthorizeUserIdpHint? idpHint,
             ref string? resource);
         partial void PrepareV1AuthorizeUserRequest(
             global::System.Net.Http.HttpClient httpClient,
@@ -53,8 +53,8 @@ namespace Supabase
             global::Supabase.V1AuthorizeUserCodeChallengeMethod? codeChallengeMethod,
             string? organizationSlug,
             string? projectRef,
-            string? targetFlow,
-            string? idpHint,
+            global::Supabase.V1AuthorizeUserTargetFlow? targetFlow,
+            global::Supabase.V1AuthorizeUserIdpHint? idpHint,
             string? resource);
         partial void ProcessV1AuthorizeUserResponse(
             global::System.Net.Http.HttpClient httpClient,
@@ -114,8 +114,8 @@ namespace Supabase
             global::Supabase.V1AuthorizeUserCodeChallengeMethod? codeChallengeMethod = default,
             string? organizationSlug = default,
             string? projectRef = default,
-            string? targetFlow = default,
-            string? idpHint = default,
+            global::Supabase.V1AuthorizeUserTargetFlow? targetFlow = default,
+            global::Supabase.V1AuthorizeUserIdpHint? idpHint = default,
             string? resource = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -192,8 +192,8 @@ namespace Supabase
             global::Supabase.V1AuthorizeUserCodeChallengeMethod? codeChallengeMethod = default,
             string? organizationSlug = default,
             string? projectRef = default,
-            string? targetFlow = default,
-            string? idpHint = default,
+            global::Supabase.V1AuthorizeUserTargetFlow? targetFlow = default,
+            global::Supabase.V1AuthorizeUserIdpHint? idpHint = default,
             string? resource = default,
             global::Supabase.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -253,8 +253,8 @@ namespace Supabase
                                 .AddOptionalParameter("code_challenge_method", codeChallengeMethod?.ToValueString())
                                 .AddOptionalParameter("organization_slug", organizationSlug)
                                 .AddOptionalParameter("project_ref", projectRef)
-                                .AddOptionalParameter("target_flow", targetFlow)
-                                .AddOptionalParameter("idp_hint", idpHint)
+                                .AddOptionalParameter("target_flow", targetFlow?.ToValueString())
+                                .AddOptionalParameter("idp_hint", idpHint?.ToValueString())
                                 .AddOptionalParameter("resource", resource)
                                 ;
                             var __path = __pathBuilder.ToString();

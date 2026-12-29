@@ -747,6 +747,8 @@ namespace Supabase
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1GetAvailableRegionsDesiredInstanceSize), TypeInfoPropertyName = "V1GetAvailableRegionsDesiredInstanceSize2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1AuthorizeUserResponseType), TypeInfoPropertyName = "V1AuthorizeUserResponseType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1AuthorizeUserCodeChallengeMethod), TypeInfoPropertyName = "V1AuthorizeUserCodeChallengeMethod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1AuthorizeUserTargetFlow), TypeInfoPropertyName = "V1AuthorizeUserTargetFlow2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1AuthorizeUserIdpHint), TypeInfoPropertyName = "V1AuthorizeUserIdpHint2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1OauthAuthorizeProjectClaimResponseType), TypeInfoPropertyName = "V1OauthAuthorizeProjectClaimResponseType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1OauthAuthorizeProjectClaimCodeChallengeMethod), TypeInfoPropertyName = "V1OauthAuthorizeProjectClaimCodeChallengeMethod2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1ListAllSnippetsSortBy), TypeInfoPropertyName = "V1ListAllSnippetsSortBy2")]
@@ -1028,6 +1030,8 @@ namespace Supabase
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1GetAvailableRegionsDesiredInstanceSize?), TypeInfoPropertyName = "NullableV1GetAvailableRegionsDesiredInstanceSize2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1AuthorizeUserResponseType?), TypeInfoPropertyName = "NullableV1AuthorizeUserResponseType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1AuthorizeUserCodeChallengeMethod?), TypeInfoPropertyName = "NullableV1AuthorizeUserCodeChallengeMethod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1AuthorizeUserTargetFlow?), TypeInfoPropertyName = "NullableV1AuthorizeUserTargetFlow2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1AuthorizeUserIdpHint?), TypeInfoPropertyName = "NullableV1AuthorizeUserIdpHint2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1OauthAuthorizeProjectClaimResponseType?), TypeInfoPropertyName = "NullableV1OauthAuthorizeProjectClaimResponseType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1OauthAuthorizeProjectClaimCodeChallengeMethod?), TypeInfoPropertyName = "NullableV1OauthAuthorizeProjectClaimCodeChallengeMethod2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.V1ListAllSnippetsSortBy?), TypeInfoPropertyName = "NullableV1ListAllSnippetsSortBy2")]
@@ -1073,12 +1077,6 @@ namespace Supabase
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.GetProjectAvailableRestoreVersionsResponseOutputAvailableVersion>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.ListProjectAddonsResponseOutputSelectedAddon>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.ListProjectAddonsResponseOutputAvailableAddon>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.ListProjectAddonsResponseOutputAvailableAddonVariant>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.V1ProjectAdvisorsResponseOutputLint>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.V1ProjectAdvisorsResponseOutputLintCategorie>))]
-    #pragma warning disable CS0618 // This registration names a deprecated API model.
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<double>))]
-    #pragma warning restore CS0618
     internal sealed partial class SourceGenerationContextChunk1 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -1113,6 +1111,12 @@ namespace Supabase
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Supabase.AnyOf<global::Supabase.V1RemoveProjectAddonAddonVariantVariant1?, global::Supabase.V1RemoveProjectAddonAddonVariantVariant2?, global::Supabase.V1RemoveProjectAddonAddonVariantVariant3?, global::Supabase.V1RemoveProjectAddonAddonVariantVariant4?>?), TypeInfoPropertyName = "V1RemoveProjectAddonAddonVariantVariant4_673f0ab69673f26f")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.AnyOf<global::Supabase.ProjectUpgradeEligibilityResponseOutputValidationErrorVariant1, global::Supabase.ProjectUpgradeEligibilityResponseOutputValidationErrorVariant2, global::Supabase.ProjectUpgradeEligibilityResponseOutputValidationErrorVariant3, global::Supabase.ProjectUpgradeEligibilityResponseOutputValidationErrorVariant4, global::Supabase.ProjectUpgradeEligibilityResponseOutputValidationErrorVariant5, global::Supabase.ProjectUpgradeEligibilityResponseOutputValidationErrorVariant6, global::Supabase.ProjectUpgradeEligibilityResponseOutputValidationErrorVariant7, global::Supabase.ProjectUpgradeEligibilityResponseOutputValidationErrorVariant8, global::Supabase.ProjectUpgradeEligibilityResponseOutputValidationErrorVariant9, global::Supabase.ProjectUpgradeEligibilityResponseOutputValidationErrorVariant10, global::Supabase.ProjectUpgradeEligibilityResponseOutputValidationErrorVariant11, global::Supabase.ProjectUpgradeEligibilityResponseOutputValidationErrorVariant12>>), TypeInfoPropertyName = "ProjectUpgradeEligibilityResponseOutputValidationErrorVariant12_fc4dd3600504aba0")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.OneOf<global::Supabase.ProjectUpgradeEligibilityResponseOutputWarningVariant1, global::Supabase.ProjectUpgradeEligibilityResponseOutputWarningVariant2, global::Supabase.ProjectUpgradeEligibilityResponseOutputWarningVariant3, global::Supabase.ProjectUpgradeEligibilityResponseOutputWarningVariant4, global::Supabase.ProjectUpgradeEligibilityResponseOutputWarningVariant5>>), TypeInfoPropertyName = "ProjectUpgradeEligibilityResponseOutputWarningVariant5_f56a25783cab9512")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.ListProjectAddonsResponseOutputAvailableAddonVariant>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.V1ProjectAdvisorsResponseOutputLint>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.V1ProjectAdvisorsResponseOutputLintCategorie>))]
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<double>))]
+    #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.AnalyticsResponseOutputErrorError>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.V1GetUsageApiCountResponseOutputResultItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Supabase.V1GetUsageApiCountResponseOutputErrorError>))]
@@ -2112,6 +2116,14 @@ namespace Supabase
                     || typeToConvert == typeof(global::Supabase.V1AuthorizeUserCodeChallengeMethod)
 
                     || typeToConvert == typeof(global::Supabase.V1AuthorizeUserCodeChallengeMethod?)
+
+                    || typeToConvert == typeof(global::Supabase.V1AuthorizeUserTargetFlow)
+
+                    || typeToConvert == typeof(global::Supabase.V1AuthorizeUserTargetFlow?)
+
+                    || typeToConvert == typeof(global::Supabase.V1AuthorizeUserIdpHint)
+
+                    || typeToConvert == typeof(global::Supabase.V1AuthorizeUserIdpHint?)
 
                     || typeToConvert == typeof(global::Supabase.V1OauthAuthorizeProjectClaimResponseType)
 
@@ -4254,6 +4266,26 @@ namespace Supabase
                 if (typeToConvert == typeof(global::Supabase.V1AuthorizeUserCodeChallengeMethod?))
                 {
                     return new global::Supabase.JsonConverters.V1AuthorizeUserCodeChallengeMethodNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Supabase.V1AuthorizeUserTargetFlow))
+                {
+                    return new global::Supabase.JsonConverters.V1AuthorizeUserTargetFlowJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Supabase.V1AuthorizeUserTargetFlow?))
+                {
+                    return new global::Supabase.JsonConverters.V1AuthorizeUserTargetFlowNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Supabase.V1AuthorizeUserIdpHint))
+                {
+                    return new global::Supabase.JsonConverters.V1AuthorizeUserIdpHintJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Supabase.V1AuthorizeUserIdpHint?))
+                {
+                    return new global::Supabase.JsonConverters.V1AuthorizeUserIdpHintNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Supabase.V1OauthAuthorizeProjectClaimResponseType))
