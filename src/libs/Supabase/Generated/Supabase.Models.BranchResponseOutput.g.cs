@@ -39,6 +39,13 @@ namespace Supabase
         public required string ParentProjectRef { get; set; }
 
         /// <summary>
+        /// Region of the branch database.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("region")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string Region { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("is_default")]
@@ -138,6 +145,9 @@ namespace Supabase
         /// <param name="name"></param>
         /// <param name="projectRef"></param>
         /// <param name="parentProjectRef"></param>
+        /// <param name="region">
+        /// Region of the branch database.
+        /// </param>
         /// <param name="isDefault"></param>
         /// <param name="persistent"></param>
         /// <param name="status">
@@ -160,6 +170,7 @@ namespace Supabase
             string name,
             string projectRef,
             string parentProjectRef,
+            string region,
             bool isDefault,
             bool persistent,
             global::Supabase.BranchResponseOutputStatus status,
@@ -177,6 +188,7 @@ namespace Supabase
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.ProjectRef = projectRef ?? throw new global::System.ArgumentNullException(nameof(projectRef));
             this.ParentProjectRef = parentProjectRef ?? throw new global::System.ArgumentNullException(nameof(parentProjectRef));
+            this.Region = region ?? throw new global::System.ArgumentNullException(nameof(region));
             this.IsDefault = isDefault;
             this.GitBranch = gitBranch;
             this.PrNumber = prNumber;
